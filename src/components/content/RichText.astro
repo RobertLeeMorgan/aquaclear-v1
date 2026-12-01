@@ -96,7 +96,28 @@ const contentHtml = await renderMarkdown(content);
     </TwoColumns>
   ) : (
     <ThreeColumns>
-      {/* existing three-column implementation */}
+      {eyebrow && title && (
+        <SectionHeader
+          eyebrow={eyebrow}
+          title={title}
+        />
+      )}
+
+      <div class="prose prose-neutral max-w-none">
+        <Fragment set:html={contentHtml} />
+
+        {readMore && (
+          <Link href={readMore.href} title={readMore.title} />
+        )}
+      </div>
+
+      {media && (
+        <MediaFrame
+          media={media}
+          responsive={responsive}
+          class="section-img"
+        />
+      )}
     </ThreeColumns>
   )
 ) : (
