@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import GalleryLayout from "../layouts/GalleryLayout.astro";
 import { getCollection, getEntry } from "astro:content";
 import { collectionSchema } from "../lib/schema";
+import { parseContentDate } from "../utils/contentDate";
 
 const entry = await getEntry("gallery", "gallery");
 
@@ -11,11 +12,6 @@ if (!entry) {
 }
 
 const caseStudies = await getCollection("caseStudies");
-
-const parseDate = (date: string) =>
-  new Date(
-    date.replace(/(\d+)(st|nd|rd|th)/, "$1")
-  ).getTime();
 
 const galleryItems = [
   ...entry.data.items.map((item) => ({
@@ -47,8 +43,8 @@ const galleryItems = [
   ),
 ].sort(
   (a, b) =>
-    parseDate(b.metadata.date) -
-    parseDate(a.metadata.date)
+    parseContentDate(b.metadata.date) -
+    parseContentDate(a.metadata.date)
 );
 
 const galleryData = {

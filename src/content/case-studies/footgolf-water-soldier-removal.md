@@ -1,22 +1,18 @@
 ---
-title: Water Soldier Removal at a Footgolf Course
-
 seo:
   title: Water Soldier Removal at Footgolf Course
   description: Water soldier removal from a footgolf course waterbody, controlling invasive aquatic growth and restoring open water for improved site management.
   image: ../../assets/images/before/footgolf.jpg
-
 metadata:
   title: Water Soldier Removal at a Footgolf Course
   client: Footgolf Course
   location: UK
-  date: "22nd May, 2024"
+  date: '2024-05-22'
   services:
     - weed-cutting
   sites:
     - golf-courses
   summary: Water soldier removal from a footgolf course waterbody to control invasive aquatic growth and restore open water.
-
 overview:
   items:
     - title: Water Soldier Removal

@@ -1,5 +1,4 @@
 ---
-title: About
 seo:
   title: About Aquaclear Water Management
   description: Learn about Aquaclear Water Management, a UK specialist in waterway, reed bed and wetland management with over 20 years of experience.
@@ -22,9 +21,9 @@ aboutAquaclear:
 
     Our work covers aquatic vegetation control, reed bed management, silt removal, dredging and other waterway maintenance. We combine practical experience with specialist equipment to carry out work safely, efficiently and with minimal impact on the surrounding environment.
   media:
-    type: image
-    src: ../../assets/images/hero/action.jpg
-    alt: Aquaclear team working on a waterway
+    - type: image
+      src: ../../assets/images/hero/action.jpg
+      alt: Aquaclear team working on a waterway
 experienceAndExpertise:
   eyebrow: Experience & Expertise
   title: What Sets Aquaclear Apart
@@ -46,9 +45,9 @@ truxor:
   title: The Truxor Amphibious Harvester
   description: The Truxor gives Aquaclear the ability to work across land and water, providing access to narrow, shallow and sensitive environments where conventional machinery may not be suitable.
   media:
-    type: image
-    src: ../../assets/images/truxor/reed-rake.jpeg
-    alt: Truxor amphibious harvester
+    - type: image
+      src: ../../assets/images/truxor/reed-rake.jpeg
+      alt: Truxor amphibious harvester
   items:
     - icon: waves
       title: Land-to-Water Access
@@ -73,7 +72,7 @@ howWeWork:
 
     Whether carrying out routine maintenance or a larger restoration project, we work safely and efficiently, adapting our methods to the conditions while keeping disruption to the surrounding environment to a minimum.
   media:
-      type: beforeAfter
+    - type: beforeAfter
       before: ../../assets/images/before/cutting2.jpg
       after: ../../assets/images/after/cutting2.jpg
       beforeAlt: Before cutting aquatic vegetation

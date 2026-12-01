@@ -1,5 +1,4 @@
 ---
-title: Home
 seo:
   title: UK Waterway Management Specialists
   description: Aquaclear provides specialist waterway, reed bed and wetland management services across the UK, with over 20 years of experience in aquatic vegetation control, silt removal and on-water works.
@@ -22,11 +21,11 @@ introduction:
 
     Our experience spans work with environmental organisations, building projects, local nature reserves, councils and private landowners. Whatever the size or condition of your watercourse, we have the experience and specialist equipment to help.
   media:
-    type: beforeAfter
-    before: ../../assets/images/before/wales.jpg
-    after: ../../assets/images/after/wales.jpg
-    beforeAlt: Before carrying out aquatic weed cutting and reed management on a Welsh canal
-    afterAlt: After carrying out aquatic weed cutting and reed management on a Welsh canal
+    - type: beforeAfter
+      before: ../../assets/images/before/wales.jpg
+      after: ../../assets/images/after/wales.jpg
+      beforeAlt: Before carrying out aquatic weed cutting and reed management on a Welsh canal
+      afterAlt: After carrying out aquatic weed cutting and reed management on a Welsh canal
   readMore:
     title: Learn More About Aquaclear
     href: /about
@@ -35,11 +34,11 @@ whyChooseUs:
   title: Practical Solutions for Challenging Waterways
   description: Every waterway is different. We assess the site, understand the problem and select the most appropriate equipment and approach for the work, with care for the surrounding environment.
   media:
-    type: beforeAfter
-    before: ../../assets/images/before/canal3.jpg
-    after: ../../assets/images/after/canal3.jpg
-    beforeAlt: Before carrying out aquatic weed cutting and reed management on a Welsh lake
-    afterAlt: After carrying out aquatic weed cutting and reed management on a Welsh lake
+    - type: beforeAfter
+      before: ../../assets/images/before/canal3.jpg
+      after: ../../assets/images/after/canal3.jpg
+      beforeAlt: Before carrying out aquatic weed cutting and reed management on a Welsh lake
+      afterAlt: After carrying out aquatic weed cutting and reed management on a Welsh lake
   items:
     - icon: compass
       title: Site-Specific Solutions

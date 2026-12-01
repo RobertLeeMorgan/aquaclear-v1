@@ -4,6 +4,8 @@ import Cta from "../components/sections/Cta.astro";
 import PageHeader from "../components/sections/PageHeader.astro";
 import RichTextSections from "../components/sections/RichTextSections.astro";
 
+import { formatContentDate } from "../utils/contentDate";
+
 const { data, relatedCaseStudies } = Astro.props;
 
 const service = data.metadata.services[0];
@@ -15,7 +17,7 @@ const serviceTitle = service
 
 ---
 <PageHeader
-  eyebrow={`${data.metadata.client} · ${data.metadata.location} · ${data.metadata.date}`}
+  eyebrow={`${data.metadata.client} · ${data.metadata.location} · ${formatContentDate(data.metadata.date)}`}
   title={data.metadata.title}
   description={data.metadata.summary}
 />

@@ -3,6 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import CSIndexLayout from "../../layouts/CSIndexLayout.astro";
 import { getEntry, getCollection } from "astro:content";
 import { collectionSchema } from "../../lib/schema";
+import { parseContentDate } from "../../utils/contentDate";
 
 const entry = await getEntry("caseStudiesIndex", "casestudiesindex");
 
@@ -12,16 +13,10 @@ if (!entry) {
 
 const caseStudies = await getCollection("caseStudies");
 
-const parseDate = (date: string) =>
-  new Date(
-    date.replace(/(\d+)(st|nd|rd|th)/, "$1")
-  ).getTime();
-
-
 const sortedCaseStudies = [...caseStudies].sort(
   (a, b) =>
-    parseDate(b.data.metadata.date) -
-    parseDate(a.data.metadata.date)
+    parseContentDate(b.data.metadata.date) -
+    parseContentDate(a.data.metadata.date)
 );
 
 

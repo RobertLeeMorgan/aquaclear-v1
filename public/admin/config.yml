@@ -5,19 +5,20 @@ backend:
   name: github
   repo: RobertLeeMorgan/aquaclear-v1
   branch: main
-  site_domain: https://aquaclearwatermanagement.com
+  site_domain: aquaclearwatermanagement.com
   base_url: https://aquaclearwatermanagement.com
   auth_endpoint: /api/auth
   squash_merges: true
 
-media_library:
-  name: uploadcare
+media_folder: "src/assets/images"
+public_folder: "/src/assets/images"
 
 collections:
   - name: "services"
     label: "Services"
     folder: "src/content/services"
     create: true
+    identifier_field: "seo.title"
     slug: "{{slug}}"
     media_folder: "../../assets/images"
     public_folder: "../../assets/images"
@@ -27,11 +28,12 @@ collections:
         widget: object
         fields:
           - { label: "Title", name: "title", widget: "string" }
-          - { label: "Description", name: "description", widget: "markdown" }
-          - { label: "Image", name: "image", widget: "image", required: false }
+          - { label: "Description", name: "description", widget: "string" }
+          - { label: "Image", name: "image", widget: "image", choose_url: false, required: false }
       - label: "Overview"
         name: "overview"
         widget: list
+        min: 1
         types:
           - label: "Hero"
             name: "hero"
@@ -40,7 +42,7 @@ collections:
               - { label: "Type", name: "type", widget: "hidden", default: "hero" }
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Description", name: "description", widget: "markdown", required: false }
-              - { label: "Image", name: "image", widget: "image" }
+              - { label: "Image", name: "image", widget: "image", choose_url: false }
               - { label: "Alt", name: "alt", widget: "string", required: false }
               - label: "Buttons"
                 name: "buttons"
@@ -48,7 +50,7 @@ collections:
                 required: false
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Href", name: "href", widget: "string" }
           - label: "Page Header"
             name: "pageHeader"
             widget: object
@@ -76,56 +78,66 @@ collections:
                   - "right"
                 required: false
               - label: "Media"
-                name: "media"
-                widget: object
+                name: media
+                widget: list
                 required: false
-                fields:
-                  - label: "Type"
-                    name: "type"
-                    widget: select
-                    options:
-                      - "image"
-                      - "video"
-                      - "beforeAfter"
-
-                  - { label: "Src", name: "src", widget: "image", required: false }
-                  - { label: "Alt", name: "alt", widget: "string", required: false }
-
-                  - label: "Video"
-                    name: "video"
+                min: 0
+                max: 1
+                types:
+                  - label: "Image"
+                    name: image
                     widget: object
-                    required: false
                     fields:
-                      - label: "Provider"
-                        required: false
-                        name: "provider"
-                        widget: select
-                        options:
-                          - "youtube"
-                          - "vimeo"
-                          - "html"
-                      - { label: "Id", name: "id", widget: "string", required: false }
-                      - { label: "Src", name: "src", widget: "string", required: false }
-                      - { label: "Title", name: "title", widget: "string", required: false }
-
-                  - { label: "Before", name: "before", widget: "image", required: false }
-                  - { label: "After", name: "after", widget: "image", required: false }
-                  - { label: "Before Alt", name: "beforeAlt", widget: "string", required: false }
-                  - { label: "After Alt", name: "afterAlt", widget: "string", required: false }
+                    - { label: "Image", name: "src", widget: "image", choose_url: false }
+                    - { label: "Alt text", name: "alt", widget: "string", required: false }
+                  - label: "Video"
+                    name: video
+                    widget: object
+                    fields:
+                    - label: "Video source"
+                      name: video
+                      widget: list
+                      min: 1
+                      max: 1
+                      types:
+                      - label: "YouTube"
+                        name: youtube
+                        widget: object
+                        fields:
+                        - { label: "Video ID", name: "id", widget: "string" }
+                      - label: "Vimeo"
+                        name: vimeo
+                        widget: object
+                        fields:
+                        - { label: "Video ID", name: "id", widget: "string" }
+                      - label: "Uploaded video"
+                        name: html
+                        widget: object
+                        fields:
+                        - { label: "Video file", name: "src", widget: "file" }
+                        - { label: "Title", name: "title", widget: "string", required: false }
+                  - label: "Before and after"
+                    name: beforeAfter
+                    widget: object
+                    fields:
+                    - { label: "Before image", name: "before", widget: "image", choose_url: false }
+                    - { label: "Before alt text", name: "beforeAlt", widget: "string", required: false }
+                    - { label: "After image", name: "after", widget: "image", choose_url: false }
+                    - { label: "After alt text", name: "afterAlt", widget: "string", required: false }
               - label: "Buttons"
                 name: "buttons"
                 widget: list
                 required: false
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Href", name: "href", widget: "string" }
               - label: "Read More"
                 name: "readMore"
                 widget: object
                 required: false
                 fields:
-                  - { label: "Title", name: "title", widget: "string", required: false }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Href", name: "href", widget: "string" }
           - label: "Rich Text Sections"
             name: "richTextSections"
             widget: object
@@ -141,56 +153,67 @@ collections:
                   - { label: "Title", name: "title", widget: "string" }
                   - { label: "Content", name: "content", widget: "markdown" }
                   - label: "Media"
-                    name: "media"
-                    widget: object
+                    name: media
+                    widget: list
                     required: false
-                    fields:
-                      - label: "Type"
-                        name: "type"
-                        widget: select
-                        options:
-                          - "image"
-                          - "video"
-                          - "beforeAfter"
-
-                      - { label: "Src", name: "src", widget: "image", required: false }
-                      - { label: "Alt", name: "alt", widget: "string", required: false }
-
-                      - label: "Video"
-                        name: "video"
+                    min: 0
+                    max: 1
+                    types:
+                      - label: "Image"
+                        name: image
                         widget: object
-                        required: false
                         fields:
-                          - label: "Provider"
-                            required: false
-                            name: "provider"
-                            widget: select
-                            options:
-                              - "youtube"
-                              - "vimeo"
-                              - "html"
-                          - { label: "Id", name: "id", widget: "string", required: false }
-                          - { label: "Src", name: "src", widget: "string", required: false }
-                          - { label: "Title", name: "title", widget: "string", required: false }
+                        - { label: "Image", name: "src", widget: "image", choose_url: false }
+                        - { label: "Alt text", name: "alt", widget: "string", required: false }
+                      - label: "Video"
+                        name: video
+                        widget: object
+                        fields:
+                        - label: "Video source"
+                          name: video
+                          widget: list
+                          min: 1
+                          max: 1
+                          types:
+                          - label: "YouTube"
+                            name: youtube
+                            widget: object
+                            fields:
+                            - { label: "Video ID", name: "id", widget: "string" }
+                          - label: "Vimeo"
+                            name: vimeo
+                            widget: object
+                            fields:
+                            - { label: "Video ID", name: "id", widget: "string" }
+                          - label: "Uploaded video"
+                            name: html
+                            widget: object
+                            fields:
+                            - { label: "Video file", name: "src", widget: "file" }
+                            - { label: "Title", name: "title", widget: "string", required: false }
+                      - label: "Before and after"
+                        name: beforeAfter
+                        widget: object
+                        fields:
+                        - { label: "Before image", name: "before", widget: "image", choose_url: false }
+                        - { label: "Before alt text", name: "beforeAlt", widget: "string", required: false }
+                        - { label: "After image", name: "after", widget: "image", choose_url: false }
+                        - { label: "After alt text", name: "afterAlt", widget: "string", required: false }
 
-                      - { label: "Before", name: "before", widget: "image", required: false }
-                      - { label: "After", name: "after", widget: "image", required: false }
-                      - { label: "Before Alt", name: "beforeAlt", widget: "string", required: false }
-                      - { label: "After Alt", name: "afterAlt", widget: "string", required: false }
                   - label: "Buttons"
                     name: "buttons"
                     widget: list
                     required: false
                     fields:
                       - { label: "Title", name: "title", widget: "string" }
-                      - { label: "Href", name: "href", widget: "string", required: false }
+                      - { label: "Href", name: "href", widget: "string" }
               - label: "Read More"
                 name: "readMore"
                 widget: object
                 required: false
                 fields:
-                  - { label: "Title", name: "title", widget: "string", required: false }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Href", name: "href", widget: "string" }
           - label: "Icon List Section"
             name: "iconListSection"
             widget: object
@@ -200,42 +223,52 @@ collections:
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Description", name: "description", widget: "markdown", required: false }
               - label: "Media"
-                name: "media"
-                widget: object
-                required: false
-                fields:
-                  - label: "Type"
-                    name: "type"
-                    widget: select
-                    options:
-                      - "image"
-                      - "video"
-                      - "beforeAfter"
-
-                  - { label: "Src", name: "src", widget: "image", required: false }
-                  - { label: "Alt", name: "alt", widget: "string", required: false }
-
-                  - label: "Video"
-                    name: "video"
+                name: media
+                widget: list
+                required: true
+                min: 1
+                max: 1
+                types:
+                  - label: "Image"
+                    name: image
                     widget: object
-                    required: false
                     fields:
-                      - label: "Provider"
-                        required: false
-                        name: "provider"
-                        widget: select
-                        options:
-                          - "youtube"
-                          - "vimeo"
-                          - "html"
-                      - { label: "Id", name: "id", widget: "string", required: false }
-                      - { label: "Src", name: "src", widget: "string", required: false }
-                      - { label: "Title", name: "title", widget: "string", required: false }
-
-                  - { label: "Before", name: "before", widget: "image", required: false }
-                  - { label: "After", name: "after", widget: "image", required: false }
-                  - { label: "Before Alt", name: "beforeAlt", widget: "string", required: false }
-                  - { label: "After Alt", name: "afterAlt", widget: "string", required: false }
+                    - { label: "Image", name: "src", widget: "image", choose_url: false }
+                    - { label: "Alt text", name: "alt", widget: "string", required: false }
+                  - label: "Video"
+                    name: video
+                    widget: object
+                    fields:
+                    - label: "Video source"
+                      name: video
+                      widget: list
+                      min: 1
+                      max: 1
+                      types:
+                      - label: "YouTube"
+                        name: youtube
+                        widget: object
+                        fields:
+                        - { label: "Video ID", name: "id", widget: "string" }
+                      - label: "Vimeo"
+                        name: vimeo
+                        widget: object
+                        fields:
+                        - { label: "Video ID", name: "id", widget: "string" }
+                      - label: "Uploaded video"
+                        name: html
+                        widget: object
+                        fields:
+                        - { label: "Video file", name: "src", widget: "file" }
+                        - { label: "Title", name: "title", widget: "string", required: false }
+                  - label: "Before and after"
+                    name: beforeAfter
+                    widget: object
+                    fields:
+                    - { label: "Before image", name: "before", widget: "image", choose_url: false }
+                    - { label: "Before alt text", name: "beforeAlt", widget: "string", required: false }
+                    - { label: "After image", name: "after", widget: "image", choose_url: false }
+                    - { label: "After alt text", name: "afterAlt", widget: "string", required: false }
               - label: "Items"
                 name: "items"
                 widget: list
@@ -244,53 +277,54 @@ collections:
                     name: "icon"
                     widget: select
                     options:
-                      - "leaf"
-                      - "gauge"
-                      - "wrench"
-                      - "cpu"
-                      - "link"
-                      - "shield"
-                      - "waves"
-                      - "truck"
-                      - "zap"
-                      - "cog"
-                      - "fuel"
-                      - "settings"
-                      - "hardHat"
-                      - "scissors"
-                      - "package"
-                      - "pickaxe"
-                      - "anchor"
-                      - "sprout"
-                      - "layers"
-                      - "map"
-                      - "ship"
-                      - "check"
-                      - "badgeCheck"
-                      - "tractor"
-                      - "crown"
-                      - "shipWheel"
-                      - "bird"
-                      - "building2"
-                      - "fish"
-                      - "treePine"
-                      - "trees"
-                      - "flag"
-                      - "shovel"
-                      - "recycle"
-                      - "trophy"
-                      - "move"
-                      - "forklift"
-                      - "medal"
-                      - "wavesLadder"
-                      - "landmark"
-                      - "landPlot"
-                      - "shieldCheck"
-                      - "merge"
-                      - "chevronsUp"
-                      - "compass"
-                      - "mountain"
-                      - "users"
+                      - { label: "Leaf", value: "leaf" }
+                      - { label: "Gauge", value: "gauge" }
+                      - { label: "Wrench", value: "wrench" }
+                      - { label: "Cpu", value: "cpu" }
+                      - { label: "Link", value: "link" }
+                      - { label: "Shield", value: "shield" }
+                      - { label: "Waves", value: "waves" }
+                      - { label: "Truck", value: "truck" }
+                      - { label: "Zap", value: "zap" }
+                      - { label: "Cog", value: "cog" }
+                      - { label: "Fuel", value: "fuel" }
+                      - { label: "Settings", value: "settings" }
+                      - { label: "Hard Hat", value: "hardHat" }
+                      - { label: "Scissors", value: "scissors" }
+                      - { label: "Package", value: "package" }
+                      - { label: "Pickaxe", value: "pickaxe" }
+                      - { label: "Anchor", value: "anchor" }
+                      - { label: "Sprout", value: "sprout" }
+                      - { label: "Layers", value: "layers" }
+                      - { label: "Map", value: "map" }
+                      - { label: "Ship", value: "ship" }
+                      - { label: "Check", value: "check" }
+                      - { label: "Badge Check", value: "badgeCheck" }
+                      - { label: "Tractor", value: "tractor" }
+                      - { label: "Crown", value: "crown" }
+                      - { label: "Ship Wheel", value: "shipWheel" }
+                      - { label: "Bird", value: "bird" }
+                      - { label: "Building2", value: "building2" }
+                      - { label: "Fish", value: "fish" }
+                      - { label: "Tree Pine", value: "treePine" }
+                      - { label: "Trees", value: "trees" }
+                      - { label: "Flag", value: "flag" }
+                      - { label: "Shovel", value: "shovel" }
+                      - { label: "Recycle", value: "recycle" }
+                      - { label: "Trophy", value: "trophy" }
+                      - { label: "Move", value: "move" }
+                      - { label: "Forklift", value: "forklift" }
+                      - { label: "Medal", value: "medal" }
+                      - { label: "Waves Ladder", value: "wavesLadder" }
+                      - { label: "Landmark", value: "landmark" }
+                      - { label: "Land Plot", value: "landPlot" }
+                      - { label: "Shield Check", value: "shieldCheck" }
+                      - { label: "Merge", value: "merge" }
+                      - { label: "Chevrons Up", value: "chevronsUp" }
+                      - { label: "Compass", value: "compass" }
+                      - { label: "Mountain", value: "mountain" }
+                      - { label: "Users", value: "users" }
+                      - { label: "Castle", value: "castle" }
                   - { label: "Title", name: "title", widget: "string" }
               - label: "Buttons"
                 name: "buttons"
@@ -298,14 +332,14 @@ collections:
                 required: false
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Href", name: "href", widget: "string" }
               - label: "Read More"
                 name: "readMore"
                 widget: object
                 required: false
                 fields:
-                  - { label: "Title", name: "title", widget: "string", required: false }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Href", name: "href", widget: "string" }
           - label: "Accordion Section"
             name: "accordionSection"
             widget: object
@@ -336,79 +370,105 @@ collections:
                               - { label: "Heading", name: "heading", widget: "string", required: false }
                               - { label: "Content", name: "content", widget: "markdown" }
                               - label: "Media"
-                                name: "media"
-                                widget: object
+                                name: media
+                                widget: list
                                 required: false
-                                fields:
-                                  - label: "Type"
-                                    name: "type"
-                                    widget: select
-                                    options:
-                                      - "image"
-                                      - "video"
-                                      - "beforeAfter"
-
-                                  - { label: "Src", name: "src", widget: "image", required: false }
-                                  - { label: "Alt", name: "alt", widget: "string", required: false }
-
-                                  - label: "Video"
-                                    name: "video"
+                                min: 0
+                                max: 1
+                                types:
+                                  - label: "Image"
+                                    name: image
                                     widget: object
-                                    required: false
                                     fields:
-                                      - label: "Provider"
-                                        required: false
-                                        name: "provider"
-                                        widget: select
-                                        options:
-                                          - "youtube"
-                                          - "vimeo"
-                                          - "html"
-                                      - { label: "Id", name: "id", widget: "string", required: false }
-                                      - { label: "Src", name: "src", widget: "string", required: false }
-                                      - { label: "Title", name: "title", widget: "string", required: false }
-
-                                  - { label: "Before", name: "before", widget: "image", required: false }
-                                  - { label: "After", name: "after", widget: "image", required: false }
-                                  - { label: "Before Alt", name: "beforeAlt", widget: "string", required: false }
-                                  - { label: "After Alt", name: "afterAlt", widget: "string", required: false }
+                                    - { label: "Image", name: "src", widget: "image", choose_url: false }
+                                    - { label: "Alt text", name: "alt", widget: "string", required: false }
+                                  - label: "Video"
+                                    name: video
+                                    widget: object
+                                    fields:
+                                    - label: "Video source"
+                                      name: video
+                                      widget: list
+                                      min: 1
+                                      max: 1
+                                      types:
+                                      - label: "YouTube"
+                                        name: youtube
+                                        widget: object
+                                        fields:
+                                        - { label: "Video ID", name: "id", widget: "string" }
+                                      - label: "Vimeo"
+                                        name: vimeo
+                                        widget: object
+                                        fields:
+                                        - { label: "Video ID", name: "id", widget: "string" }
+                                      - label: "Uploaded video"
+                                        name: html
+                                        widget: object
+                                        fields:
+                                        - { label: "Video file", name: "src", widget: "file" }
+                                        - { label: "Title", name: "title", widget: "string", required: false }
+                                  - label: "Before and after"
+                                    name: beforeAfter
+                                    widget: object
+                                    fields:
+                                    - { label: "Before image", name: "before", widget: "image", choose_url: false }
+                                    - { label: "Before alt text", name: "beforeAlt", widget: "string", required: false }
+                                    - { label: "After image", name: "after", widget: "image", choose_url: false }
+                                    - { label: "After alt text", name: "afterAlt", widget: "string", required: false }
                           - label: "Media"
-                            name: "media"
+                            name: media
                             widget: object
-                            required: false
                             fields:
-                              - label: "Type"
-                                name: "type"
-                                widget: select
-                                options:
-                                  - "image"
-                                  - "video"
-                                  - "beforeAfter"
-
-                              - { label: "Src", name: "src", widget: "image", required: false }
-                              - { label: "Alt", name: "alt", widget: "string", required: false }
-
-                              - label: "Video"
-                                name: "video"
-                                widget: object
-                                required: false
-                                fields:
-                                  - label: "Provider"
-                                    required: false
-                                    name: "provider"
-                                    widget: select
-                                    options:
-                                      - "youtube"
-                                      - "vimeo"
-                                      - "html"
-                                  - { label: "Id", name: "id", widget: "string", required: false }
-                                  - { label: "Src", name: "src", widget: "string", required: false }
-                                  - { label: "Title", name: "title", widget: "string", required: false }
-
-                              - { label: "Before", name: "before", widget: "image", required: false }
-                              - { label: "After", name: "after", widget: "image", required: false }
-                              - { label: "Before Alt", name: "beforeAlt", widget: "string", required: false }
-                              - { label: "After Alt", name: "afterAlt", widget: "string", required: false }
+                              - { label: "Type", name: "type", widget: "hidden", default: "media" }
+                              - { label: "Heading", name: "heading", widget: "string", required: false }
+                              - label: "Media"
+                                name: media
+                                widget: list
+                                required: true
+                                min: 1
+                                max: 1
+                                types:
+                                  - label: "Image"
+                                    name: image
+                                    widget: object
+                                    fields:
+                                    - { label: "Image", name: "src", widget: "image", choose_url: false }
+                                    - { label: "Alt text", name: "alt", widget: "string", required: false }
+                                  - label: "Video"
+                                    name: video
+                                    widget: object
+                                    fields:
+                                    - label: "Video source"
+                                      name: video
+                                      widget: list
+                                      min: 1
+                                      max: 1
+                                      types:
+                                      - label: "YouTube"
+                                        name: youtube
+                                        widget: object
+                                        fields:
+                                        - { label: "Video ID", name: "id", widget: "string" }
+                                      - label: "Vimeo"
+                                        name: vimeo
+                                        widget: object
+                                        fields:
+                                        - { label: "Video ID", name: "id", widget: "string" }
+                                      - label: "Uploaded video"
+                                        name: html
+                                        widget: object
+                                        fields:
+                                        - { label: "Video file", name: "src", widget: "file" }
+                                        - { label: "Title", name: "title", widget: "string", required: false }
+                                  - label: "Before and after"
+                                    name: beforeAfter
+                                    widget: object
+                                    fields:
+                                    - { label: "Before image", name: "before", widget: "image", choose_url: false }
+                                    - { label: "Before alt text", name: "beforeAlt", widget: "string", required: false }
+                                    - { label: "After image", name: "after", widget: "image", choose_url: false }
+                                    - { label: "After alt text", name: "afterAlt", widget: "string", required: false }
                           - label: "Icons"
                             name: "icons"
                             widget: object
@@ -423,53 +483,54 @@ collections:
                                     name: "icon"
                                     widget: select
                                     options:
-                                      - "leaf"
-                                      - "gauge"
-                                      - "wrench"
-                                      - "cpu"
-                                      - "link"
-                                      - "shield"
-                                      - "waves"
-                                      - "truck"
-                                      - "zap"
-                                      - "cog"
-                                      - "fuel"
-                                      - "settings"
-                                      - "hardHat"
-                                      - "scissors"
-                                      - "package"
-                                      - "pickaxe"
-                                      - "anchor"
-                                      - "sprout"
-                                      - "layers"
-                                      - "map"
-                                      - "ship"
-                                      - "check"
-                                      - "badgeCheck"
-                                      - "tractor"
-                                      - "crown"
-                                      - "shipWheel"
-                                      - "bird"
-                                      - "building2"
-                                      - "fish"
-                                      - "treePine"
-                                      - "trees"
-                                      - "flag"
-                                      - "shovel"
-                                      - "recycle"
-                                      - "trophy"
-                                      - "move"
-                                      - "forklift"
-                                      - "medal"
-                                      - "wavesLadder"
-                                      - "landmark"
-                                      - "landPlot"
-                                      - "shieldCheck"
-                                      - "merge"
-                                      - "chevronsUp"
-                                      - "compass"
-                                      - "mountain"
-                                      - "users"
+                                      - { label: "Leaf", value: "leaf" }
+                                      - { label: "Gauge", value: "gauge" }
+                                      - { label: "Wrench", value: "wrench" }
+                                      - { label: "Cpu", value: "cpu" }
+                                      - { label: "Link", value: "link" }
+                                      - { label: "Shield", value: "shield" }
+                                      - { label: "Waves", value: "waves" }
+                                      - { label: "Truck", value: "truck" }
+                                      - { label: "Zap", value: "zap" }
+                                      - { label: "Cog", value: "cog" }
+                                      - { label: "Fuel", value: "fuel" }
+                                      - { label: "Settings", value: "settings" }
+                                      - { label: "Hard Hat", value: "hardHat" }
+                                      - { label: "Scissors", value: "scissors" }
+                                      - { label: "Package", value: "package" }
+                                      - { label: "Pickaxe", value: "pickaxe" }
+                                      - { label: "Anchor", value: "anchor" }
+                                      - { label: "Sprout", value: "sprout" }
+                                      - { label: "Layers", value: "layers" }
+                                      - { label: "Map", value: "map" }
+                                      - { label: "Ship", value: "ship" }
+                                      - { label: "Check", value: "check" }
+                                      - { label: "Badge Check", value: "badgeCheck" }
+                                      - { label: "Tractor", value: "tractor" }
+                                      - { label: "Crown", value: "crown" }
+                                      - { label: "Ship Wheel", value: "shipWheel" }
+                                      - { label: "Bird", value: "bird" }
+                                      - { label: "Building2", value: "building2" }
+                                      - { label: "Fish", value: "fish" }
+                                      - { label: "Tree Pine", value: "treePine" }
+                                      - { label: "Trees", value: "trees" }
+                                      - { label: "Flag", value: "flag" }
+                                      - { label: "Shovel", value: "shovel" }
+                                      - { label: "Recycle", value: "recycle" }
+                                      - { label: "Trophy", value: "trophy" }
+                                      - { label: "Move", value: "move" }
+                                      - { label: "Forklift", value: "forklift" }
+                                      - { label: "Medal", value: "medal" }
+                                      - { label: "Waves Ladder", value: "wavesLadder" }
+                                      - { label: "Landmark", value: "landmark" }
+                                      - { label: "Land Plot", value: "landPlot" }
+                                      - { label: "Shield Check", value: "shieldCheck" }
+                                      - { label: "Merge", value: "merge" }
+                                      - { label: "Chevrons Up", value: "chevronsUp" }
+                                      - { label: "Compass", value: "compass" }
+                                      - { label: "Mountain", value: "mountain" }
+                                      - { label: "Users", value: "users" }
+                                      - { label: "Castle", value: "castle" }
                                   - { label: "Title", name: "title", widget: "string" }
           - label: "Cards"
             name: "cards"
@@ -488,15 +549,15 @@ collections:
                   - { label: "Eyebrow", name: "eyebrow", widget: "string", required: false }
                   - { label: "Title", name: "title", widget: "string" }
                   - { label: "Description", name: "description", widget: "markdown", required: false }
-                  - { label: "Image", name: "image", widget: "image", required: false }
+                  - { label: "Image", name: "image", widget: "image", choose_url: false, required: false }
                   - { label: "Href", name: "href", widget: "string", required: false }
               - label: "Read More"
                 name: "readMore"
                 widget: object
                 required: false
                 fields:
-                  - { label: "Title", name: "title", widget: "string", required: false }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Href", name: "href", widget: "string" }
       - label: "Call To Action"
         name: "callToAction"
         widget: object
@@ -510,12 +571,13 @@ collections:
             required: false
             fields:
               - { label: "Title", name: "title", widget: "string" }
-              - { label: "Href", name: "href", widget: "string", required: false }
+              - { label: "Href", name: "href", widget: "string" }
 
   - name: "caseStudies"
     label: "Case Studies"
     folder: "src/content/case-studies"
     create: true
+    identifier_field: "metadata.title"
     slug: "{{fields.metadata.title}}"
     media_folder: "../../assets/images"
     public_folder: "../../assets/images"
@@ -524,22 +586,23 @@ collections:
         name: "seo"
         widget: object
         fields:
-          - { label: "Title", name: "title", widget: "string" }
-          - { label: "Description", name: "description", widget: "markdown" }
-          - { label: "Image", name: "image", widget: "image", required: false }
+          - { label: "SEO / browser title", name: "title", widget: "string" }
+          - { label: "Description", name: "description", widget: "string" }
+          - { label: "Image", name: "image", widget: "image", choose_url: false, required: false }
 
       - label: "Metadata"
         name: "metadata"
         widget: object
         fields:
-          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Case study title", name: "title", widget: "string" }
           - { label: "Client", name: "client", widget: "string" }
           - { label: "Location", name: "location", widget: "string" }
-          - { label: "Date", name: "date", widget: "string" }
+          - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
           - { label: "Featured", name: "featured", widget: "boolean", default: false, required: false }
           - label: "Services"
             name: "services"
             widget: list
+            min: 1
             field:
               name: "service"
               widget: select
@@ -578,63 +641,74 @@ collections:
           - label: "Items"
             name: "items"
             widget: list
+            min: 1
             fields:
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Content", name: "content", widget: "markdown" }
               - { label: "Gallery", name: "gallery", widget: "boolean", default: false }
 
               - label: "Media"
-                name: "media"
-                widget: "list"
+                name: media
+                widget: list
                 required: false
+                min: 0
                 max: 1
                 types:
                   - label: "Image"
-                    name: "image"
-                    widget: "object"
+                    name: image
+                    widget: object
                     fields:
-                      - { label: "Image", name: "src", widget: "image" }
-                      - { label: "Alt", name: "alt", widget: "string" }
-
+                    - { label: "Image", name: "src", widget: "image", choose_url: false }
+                    - { label: "Alt text", name: "alt", widget: "string", required: false }
                   - label: "Video"
-                    name: "video"
-                    widget: "object"
+                    name: video
+                    widget: object
                     fields:
-                      - label: "Provider"
-                        name: "provider"
-                        widget: "select"
-                        options:
-                          - "youtube"
-                          - "vimeo"
-                          - "html"
-                      - { label: "ID", name: "id", widget: "string", required: false }
-                      - { label: "Source", name: "src", widget: "string", required: false }
-                      - { label: "Title", name: "title", widget: "string", required: false }
-
-                  - label: "Before / After"
-                    name: "beforeAfter"
-                    widget: "object"
+                    - label: "Video source"
+                      name: video
+                      widget: list
+                      min: 1
+                      max: 1
+                      types:
+                      - label: "YouTube"
+                        name: youtube
+                        widget: object
+                        fields:
+                        - { label: "Video ID", name: "id", widget: "string" }
+                      - label: "Vimeo"
+                        name: vimeo
+                        widget: object
+                        fields:
+                        - { label: "Video ID", name: "id", widget: "string" }
+                      - label: "Uploaded video"
+                        name: html
+                        widget: object
+                        fields:
+                        - { label: "Video file", name: "src", widget: "file" }
+                        - { label: "Title", name: "title", widget: "string", required: false }
+                  - label: "Before and after"
+                    name: beforeAfter
+                    widget: object
                     fields:
-                      - { label: "Before", name: "before", widget: "image" }
-                      - { label: "Before Alt", name: "beforeAlt", widget: "string" }
-                      - { label: "After", name: "after", widget: "image" }
-                      - { label: "After Alt", name: "afterAlt", widget: "string" }
-
+                    - { label: "Before image", name: "before", widget: "image", choose_url: false }
+                    - { label: "Before alt text", name: "beforeAlt", widget: "string", required: false }
+                    - { label: "After image", name: "after", widget: "image", choose_url: false }
+                    - { label: "After alt text", name: "afterAlt", widget: "string", required: false }
               - label: "Buttons"
                 name: "buttons"
                 widget: list
                 required: false
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Href", name: "href", widget: "string" }
 
           - label: "Read More"
             name: "readMore"
             widget: object
             required: false
             fields:
-              - { label: "Title", name: "title", widget: "string", required: false }
-              - { label: "Href", name: "href", widget: "string", required: false }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Href", name: "href", widget: "string" }
 
   - name: "pages"
     label: "Pages"
@@ -650,8 +724,8 @@ collections:
             widget: object
             fields:
               - { label: "Title", name: "title", widget: "string" }
-              - { label: "Description", name: "description", widget: "markdown" }
-              - { label: "Image", name: "image", widget: "image", required: false }
+              - { label: "Description", name: "description", widget: "string" }
+              - { label: "Image", name: "image", widget: "image", choose_url: false, required: false }
 
           - label: "Hero"
             name: "hero"
@@ -659,7 +733,7 @@ collections:
             fields:
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Description", name: "description", widget: "markdown", required: false }
-              - { label: "Image", name: "image", widget: "image" }
+              - { label: "Image", name: "image", widget: "image", choose_url: false }
               - { label: "Alt", name: "alt", widget: "string", required: false }
               - label: "Buttons"
                 name: "buttons"
@@ -667,7 +741,7 @@ collections:
                 required: false
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Href", name: "href", widget: "string" }
 
           - label: "Introduction"
             name: "introduction"
@@ -678,58 +752,67 @@ collections:
               - { label: "Content", name: "content", widget: "markdown" }
 
               - label: "Media"
-                name: "media"
-                widget: object
+                name: media
+                widget: list
                 required: false
-                fields:
-                  - label: "Type"
-                    name: "type"
-                    widget: select
-                    options:
-                      - "image"
-                      - "video"
-                      - "beforeAfter"
-
-                  - { label: "Src", name: "src", widget: "image", required: false }
-                  - { label: "Alt", name: "alt", widget: "string", required: false }
-
-                  - label: "Video"
-                    name: "video"
+                min: 0
+                max: 1
+                types:
+                  - label: "Image"
+                    name: image
                     widget: object
-                    required: false
                     fields:
-                      - label: "Provider"
-                        required: false
-                        name: "provider"
-                        widget: select
-                        options:
-                          - "youtube"
-                          - "vimeo"
-                          - "html"
-                      - { label: "Id", name: "id", widget: "string", required: false }
-                      - { label: "Src", name: "src", widget: "string", required: false }
-                      - { label: "Title", name: "title", widget: "string", required: false }
-
-                  - { label: "Before", name: "before", widget: "image", required: false }
-                  - { label: "After", name: "after", widget: "image", required: false }
-                  - { label: "Before Alt", name: "beforeAlt", widget: "string", required: false }
-                  - { label: "After Alt", name: "afterAlt", widget: "string", required: false }
-
+                    - { label: "Image", name: "src", widget: "image", choose_url: false }
+                    - { label: "Alt text", name: "alt", widget: "string", required: false }
+                  - label: "Video"
+                    name: video
+                    widget: object
+                    fields:
+                    - label: "Video source"
+                      name: video
+                      widget: list
+                      min: 1
+                      max: 1
+                      types:
+                      - label: "YouTube"
+                        name: youtube
+                        widget: object
+                        fields:
+                        - { label: "Video ID", name: "id", widget: "string" }
+                      - label: "Vimeo"
+                        name: vimeo
+                        widget: object
+                        fields:
+                        - { label: "Video ID", name: "id", widget: "string" }
+                      - label: "Uploaded video"
+                        name: html
+                        widget: object
+                        fields:
+                        - { label: "Video file", name: "src", widget: "file" }
+                        - { label: "Title", name: "title", widget: "string", required: false }
+                  - label: "Before and after"
+                    name: beforeAfter
+                    widget: object
+                    fields:
+                    - { label: "Before image", name: "before", widget: "image", choose_url: false }
+                    - { label: "Before alt text", name: "beforeAlt", widget: "string", required: false }
+                    - { label: "After image", name: "after", widget: "image", choose_url: false }
+                    - { label: "After alt text", name: "afterAlt", widget: "string", required: false }
               - label: "Buttons"
                 name: "buttons"
                 widget: list
                 required: false
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Href", name: "href", widget: "string" }
 
               - label: "Read More"
                 name: "readMore"
                 widget: object
                 required: false
                 fields:
-                  - { label: "Title", name: "title", widget: "string", required: false }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Href", name: "href", widget: "string" }
 
           - label: "Why Choose Us"
             name: "whyChooseUs"
@@ -740,43 +823,52 @@ collections:
               - { label: "Description", name: "description", widget: "markdown", required: false }
 
               - label: "Media"
-                name: "media"
-                widget: object
-                required: false
-                fields:
-                  - label: "Type"
-                    name: "type"
-                    widget: select
-                    options:
-                      - "image"
-                      - "video"
-                      - "beforeAfter"
-
-                  - { label: "Src", name: "src", widget: "image", required: false }
-                  - { label: "Alt", name: "alt", widget: "string", required: false }
-
-                  - label: "Video"
-                    name: "video"
+                name: media
+                widget: list
+                required: true
+                min: 1
+                max: 1
+                types:
+                  - label: "Image"
+                    name: image
                     widget: object
-                    required: false
                     fields:
-                      - label: "Provider"
-                        required: false
-                        name: "provider"
-                        widget: select
-                        options:
-                          - "youtube"
-                          - "vimeo"
-                          - "html"
-                      - { label: "Id", name: "id", widget: "string", required: false }
-                      - { label: "Src", name: "src", widget: "string", required: false }
-                      - { label: "Title", name: "title", widget: "string", required: false }
-
-                  - { label: "Before", name: "before", widget: "image", required: false }
-                  - { label: "After", name: "after", widget: "image", required: false }
-                  - { label: "Before Alt", name: "beforeAlt", widget: "string", required: false }
-                  - { label: "After Alt", name: "afterAlt", widget: "string", required: false }
-
+                    - { label: "Image", name: "src", widget: "image", choose_url: false }
+                    - { label: "Alt text", name: "alt", widget: "string", required: false }
+                  - label: "Video"
+                    name: video
+                    widget: object
+                    fields:
+                    - label: "Video source"
+                      name: video
+                      widget: list
+                      min: 1
+                      max: 1
+                      types:
+                      - label: "YouTube"
+                        name: youtube
+                        widget: object
+                        fields:
+                        - { label: "Video ID", name: "id", widget: "string" }
+                      - label: "Vimeo"
+                        name: vimeo
+                        widget: object
+                        fields:
+                        - { label: "Video ID", name: "id", widget: "string" }
+                      - label: "Uploaded video"
+                        name: html
+                        widget: object
+                        fields:
+                        - { label: "Video file", name: "src", widget: "file" }
+                        - { label: "Title", name: "title", widget: "string", required: false }
+                  - label: "Before and after"
+                    name: beforeAfter
+                    widget: object
+                    fields:
+                    - { label: "Before image", name: "before", widget: "image", choose_url: false }
+                    - { label: "Before alt text", name: "beforeAlt", widget: "string", required: false }
+                    - { label: "After image", name: "after", widget: "image", choose_url: false }
+                    - { label: "After alt text", name: "afterAlt", widget: "string", required: false }
               - label: "Items"
                 name: "items"
                 widget: list
@@ -785,53 +877,54 @@ collections:
                     name: "icon"
                     widget: select
                     options:
-                      - "leaf"
-                      - "gauge"
-                      - "wrench"
-                      - "cpu"
-                      - "link"
-                      - "shield"
-                      - "waves"
-                      - "truck"
-                      - "zap"
-                      - "cog"
-                      - "fuel"
-                      - "settings"
-                      - "hardHat"
-                      - "scissors"
-                      - "package"
-                      - "pickaxe"
-                      - "anchor"
-                      - "sprout"
-                      - "layers"
-                      - "map"
-                      - "ship"
-                      - "check"
-                      - "badgeCheck"
-                      - "tractor"
-                      - "crown"
-                      - "shipWheel"
-                      - "bird"
-                      - "building2"
-                      - "fish"
-                      - "treePine"
-                      - "trees"
-                      - "flag"
-                      - "shovel"
-                      - "recycle"
-                      - "trophy"
-                      - "move"
-                      - "forklift"
-                      - "medal"
-                      - "wavesLadder"
-                      - "landmark"
-                      - "landPlot"
-                      - "shieldCheck"
-                      - "merge"
-                      - "chevronsUp"
-                      - "compass"
-                      - "mountain"
-                      - "users"
+                      - { label: "Leaf", value: "leaf" }
+                      - { label: "Gauge", value: "gauge" }
+                      - { label: "Wrench", value: "wrench" }
+                      - { label: "Cpu", value: "cpu" }
+                      - { label: "Link", value: "link" }
+                      - { label: "Shield", value: "shield" }
+                      - { label: "Waves", value: "waves" }
+                      - { label: "Truck", value: "truck" }
+                      - { label: "Zap", value: "zap" }
+                      - { label: "Cog", value: "cog" }
+                      - { label: "Fuel", value: "fuel" }
+                      - { label: "Settings", value: "settings" }
+                      - { label: "Hard Hat", value: "hardHat" }
+                      - { label: "Scissors", value: "scissors" }
+                      - { label: "Package", value: "package" }
+                      - { label: "Pickaxe", value: "pickaxe" }
+                      - { label: "Anchor", value: "anchor" }
+                      - { label: "Sprout", value: "sprout" }
+                      - { label: "Layers", value: "layers" }
+                      - { label: "Map", value: "map" }
+                      - { label: "Ship", value: "ship" }
+                      - { label: "Check", value: "check" }
+                      - { label: "Badge Check", value: "badgeCheck" }
+                      - { label: "Tractor", value: "tractor" }
+                      - { label: "Crown", value: "crown" }
+                      - { label: "Ship Wheel", value: "shipWheel" }
+                      - { label: "Bird", value: "bird" }
+                      - { label: "Building2", value: "building2" }
+                      - { label: "Fish", value: "fish" }
+                      - { label: "Tree Pine", value: "treePine" }
+                      - { label: "Trees", value: "trees" }
+                      - { label: "Flag", value: "flag" }
+                      - { label: "Shovel", value: "shovel" }
+                      - { label: "Recycle", value: "recycle" }
+                      - { label: "Trophy", value: "trophy" }
+                      - { label: "Move", value: "move" }
+                      - { label: "Forklift", value: "forklift" }
+                      - { label: "Medal", value: "medal" }
+                      - { label: "Waves Ladder", value: "wavesLadder" }
+                      - { label: "Landmark", value: "landmark" }
+                      - { label: "Land Plot", value: "landPlot" }
+                      - { label: "Shield Check", value: "shieldCheck" }
+                      - { label: "Merge", value: "merge" }
+                      - { label: "Chevrons Up", value: "chevronsUp" }
+                      - { label: "Compass", value: "compass" }
+                      - { label: "Mountain", value: "mountain" }
+                      - { label: "Users", value: "users" }
+                      - { label: "Castle", value: "castle" }
                   - { label: "Title", name: "title", widget: "string" }
 
               - label: "Buttons"
@@ -840,15 +933,15 @@ collections:
                 required: false
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Href", name: "href", widget: "string" }
 
               - label: "Read More"
                 name: "readMore"
                 widget: object
                 required: false
                 fields:
-                  - { label: "Title", name: "title", widget: "string", required: false }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Href", name: "href", widget: "string" }
 
           - label: "Call To Action"
             name: "callToAction"
@@ -863,7 +956,7 @@ collections:
                 required: false
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Href", name: "href", widget: "string" }
 
       - file: "src/content/pages/about.md"
         name: "about"
@@ -876,8 +969,8 @@ collections:
             widget: "object"
             fields:
               - { label: "Title", name: "title", widget: "string" }
-              - { label: "Description", name: "description", widget: "markdown" }
-              - { label: "Image", name: "image", widget: "image", required: false }
+              - { label: "Description", name: "description", widget: "string" }
+              - { label: "Image", name: "image", widget: "image", choose_url: false, required: false }
 
           - label: "Hero"
             name: "hero"
@@ -885,7 +978,7 @@ collections:
             fields:
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Description", name: "description", widget: "markdown", required: false }
-              - { label: "Image", name: "image", widget: "image" }
+              - { label: "Image", name: "image", widget: "image", choose_url: false }
               - { label: "Alt", name: "alt", widget: "string", required: false }
               - label: "Buttons"
                 name: "buttons"
@@ -893,7 +986,7 @@ collections:
                 required: false
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Href", name: "href", widget: "string" }
 
           - label: "About Aquaclear"
             name: "aboutAquaclear"
@@ -904,44 +997,67 @@ collections:
               - { label: "Content", name: "content", widget: "markdown" }
 
               - label: "Media"
-                name: "media"
-                widget: "object"
+                name: media
+                widget: list
                 required: false
-                fields:
-                  - { label: "Type", name: "type", widget: "select", options: ["image", "video", "beforeAfter"] }
-                  - { label: "Src", name: "src", widget: "image", required: false }
-                  - { label: "Alt", name: "alt", widget: "string", required: false }
-
-                  - label: "Video"
-                    name: "video"
-                    widget: "object"
-                    required: false
+                min: 0
+                max: 1
+                types:
+                  - label: "Image"
+                    name: image
+                    widget: object
                     fields:
-                      - { label: "Provider", name: "provider", widget: "select", options: ["youtube", "vimeo", "html"] }
-                      - { label: "Id", name: "id", widget: "string", required: false }
-                      - { label: "Src", name: "src", widget: "string", required: false }
-                      - { label: "Title", name: "title", widget: "string", required: false }
-
-                  - { label: "Before", name: "before", widget: "image", required: false }
-                  - { label: "After", name: "after", widget: "image", required: false }
-                  - { label: "Before Alt", name: "beforeAlt", widget: "string", required: false }
-                  - { label: "After Alt", name: "afterAlt", widget: "string", required: false }
-
+                    - { label: "Image", name: "src", widget: "image", choose_url: false }
+                    - { label: "Alt text", name: "alt", widget: "string", required: false }
+                  - label: "Video"
+                    name: video
+                    widget: object
+                    fields:
+                    - label: "Video source"
+                      name: video
+                      widget: list
+                      min: 1
+                      max: 1
+                      types:
+                      - label: "YouTube"
+                        name: youtube
+                        widget: object
+                        fields:
+                        - { label: "Video ID", name: "id", widget: "string" }
+                      - label: "Vimeo"
+                        name: vimeo
+                        widget: object
+                        fields:
+                        - { label: "Video ID", name: "id", widget: "string" }
+                      - label: "Uploaded video"
+                        name: html
+                        widget: object
+                        fields:
+                        - { label: "Video file", name: "src", widget: "file" }
+                        - { label: "Title", name: "title", widget: "string", required: false }
+                  - label: "Before and after"
+                    name: beforeAfter
+                    widget: object
+                    fields:
+                    - { label: "Before image", name: "before", widget: "image", choose_url: false }
+                    - { label: "Before alt text", name: "beforeAlt", widget: "string", required: false }
+                    - { label: "After image", name: "after", widget: "image", choose_url: false }
+                    - { label: "After alt text", name: "afterAlt", widget: "string", required: false }
               - label: "Buttons"
                 name: "buttons"
                 widget: "list"
                 required: false
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Href", name: "href", widget: "string" }
 
               - label: "Read More"
                 name: "readMore"
                 widget: "object"
                 required: false
                 fields:
-                  - { label: "Title", name: "title", widget: "string", required: false }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Href", name: "href", widget: "string" }
 
           - label: "Experience and Expertise"
             name: "experienceAndExpertise"
@@ -951,7 +1067,58 @@ collections:
                 name: "items"
                 widget: "list"
                 fields:
-                  - { label: "Icon", name: "icon", widget: "string" }
+                  - label: "Icon"
+                    name: "icon"
+                    widget: "select"
+                    options:
+                      - { label: "Leaf", value: "leaf" }
+                      - { label: "Gauge", value: "gauge" }
+                      - { label: "Wrench", value: "wrench" }
+                      - { label: "Cpu", value: "cpu" }
+                      - { label: "Link", value: "link" }
+                      - { label: "Shield", value: "shield" }
+                      - { label: "Waves", value: "waves" }
+                      - { label: "Truck", value: "truck" }
+                      - { label: "Zap", value: "zap" }
+                      - { label: "Cog", value: "cog" }
+                      - { label: "Fuel", value: "fuel" }
+                      - { label: "Settings", value: "settings" }
+                      - { label: "Hard Hat", value: "hardHat" }
+                      - { label: "Scissors", value: "scissors" }
+                      - { label: "Package", value: "package" }
+                      - { label: "Pickaxe", value: "pickaxe" }
+                      - { label: "Anchor", value: "anchor" }
+                      - { label: "Sprout", value: "sprout" }
+                      - { label: "Layers", value: "layers" }
+                      - { label: "Map", value: "map" }
+                      - { label: "Ship", value: "ship" }
+                      - { label: "Check", value: "check" }
+                      - { label: "Badge Check", value: "badgeCheck" }
+                      - { label: "Tractor", value: "tractor" }
+                      - { label: "Crown", value: "crown" }
+                      - { label: "Ship Wheel", value: "shipWheel" }
+                      - { label: "Bird", value: "bird" }
+                      - { label: "Building2", value: "building2" }
+                      - { label: "Fish", value: "fish" }
+                      - { label: "Tree Pine", value: "treePine" }
+                      - { label: "Trees", value: "trees" }
+                      - { label: "Flag", value: "flag" }
+                      - { label: "Shovel", value: "shovel" }
+                      - { label: "Recycle", value: "recycle" }
+                      - { label: "Trophy", value: "trophy" }
+                      - { label: "Move", value: "move" }
+                      - { label: "Forklift", value: "forklift" }
+                      - { label: "Medal", value: "medal" }
+                      - { label: "Waves Ladder", value: "wavesLadder" }
+                      - { label: "Landmark", value: "landmark" }
+                      - { label: "Land Plot", value: "landPlot" }
+                      - { label: "Shield Check", value: "shieldCheck" }
+                      - { label: "Merge", value: "merge" }
+                      - { label: "Chevrons Up", value: "chevronsUp" }
+                      - { label: "Compass", value: "compass" }
+                      - { label: "Mountain", value: "mountain" }
+                      - { label: "Users", value: "users" }
+                      - { label: "Castle", value: "castle" }
                   - { label: "Title", name: "title", widget: "string" }
                   - { label: "Description", name: "description", widget: "markdown", required: false }
 
@@ -964,30 +1131,52 @@ collections:
               - { label: "Description", name: "description", widget: "markdown", required: false }
 
               - label: "Media"
-                name: "media"
-                widget: "object"
-                required: false
-                fields:
-                  - { label: "Type", name: "type", widget: "select", options: ["image", "video", "beforeAfter"] }
-                  - { label: "Src", name: "src", widget: "image", required: false }
-                  - { label: "Alt", name: "alt", widget: "string", required: false }
-
-                  - label: "Video"
-                    name: "video"
-                    widget: "object"
-                    required: false
+                name: media
+                widget: list
+                required: true
+                min: 1
+                max: 1
+                types:
+                  - label: "Image"
+                    name: image
+                    widget: object
                     fields:
-                      - { label: "Provider", name: "provider", widget: "select", options: ["youtube", "vimeo", "html"] }
-                      - { label: "Id", name: "id", widget: "string", required: false }
-                      - { label: "Src", name: "src", widget: "string", required: false }
-                      - { label: "Title", name: "title", widget: "string", required: false }
-
-                  - { label: "Before", name: "before", widget: "image", required: false }
-                  - { label: "After", name: "after", widget: "image", required: false }
-                  - { label: "Before Alt", name: "beforeAlt", widget: "string", required: false }
-                  - { label: "After Alt", name: "afterAlt", widget: "string", required: false }
-
-              - { label: "Alt", name: "alt", widget: "string", required: false }
+                    - { label: "Image", name: "src", widget: "image", choose_url: false }
+                    - { label: "Alt text", name: "alt", widget: "string", required: false }
+                  - label: "Video"
+                    name: video
+                    widget: object
+                    fields:
+                    - label: "Video source"
+                      name: video
+                      widget: list
+                      min: 1
+                      max: 1
+                      types:
+                      - label: "YouTube"
+                        name: youtube
+                        widget: object
+                        fields:
+                        - { label: "Video ID", name: "id", widget: "string" }
+                      - label: "Vimeo"
+                        name: vimeo
+                        widget: object
+                        fields:
+                        - { label: "Video ID", name: "id", widget: "string" }
+                      - label: "Uploaded video"
+                        name: html
+                        widget: object
+                        fields:
+                        - { label: "Video file", name: "src", widget: "file" }
+                        - { label: "Title", name: "title", widget: "string", required: false }
+                  - label: "Before and after"
+                    name: beforeAfter
+                    widget: object
+                    fields:
+                    - { label: "Before image", name: "before", widget: "image", choose_url: false }
+                    - { label: "Before alt text", name: "beforeAlt", widget: "string", required: false }
+                    - { label: "After image", name: "after", widget: "image", choose_url: false }
+                    - { label: "After alt text", name: "afterAlt", widget: "string", required: false }
 
               - label: "Items"
                 name: "items"
@@ -997,53 +1186,54 @@ collections:
                     name: "icon"
                     widget: "select"
                     options:
-                      - "leaf"
-                      - "gauge"
-                      - "wrench"
-                      - "cpu"
-                      - "link"
-                      - "shield"
-                      - "waves"
-                      - "truck"
-                      - "zap"
-                      - "cog"
-                      - "fuel"
-                      - "settings"
-                      - "hardHat"
-                      - "scissors"
-                      - "package"
-                      - "pickaxe"
-                      - "anchor"
-                      - "sprout"
-                      - "layers"
-                      - "map"
-                      - "ship"
-                      - "check"
-                      - "badgeCheck"
-                      - "tractor"
-                      - "crown"
-                      - "shipWheel"
-                      - "bird"
-                      - "building2"
-                      - "fish"
-                      - "treePine"
-                      - "trees"
-                      - "flag"
-                      - "shovel"
-                      - "recycle"
-                      - "trophy"
-                      - "move"
-                      - "forklift"
-                      - "medal"
-                      - "wavesLadder"
-                      - "landmark"
-                      - "landPlot"
-                      - "shieldCheck"
-                      - "merge"
-                      - "chevronsUp"
-                      - "compass"
-                      - "mountain"
-                      - "users"
+                      - { label: "Leaf", value: "leaf" }
+                      - { label: "Gauge", value: "gauge" }
+                      - { label: "Wrench", value: "wrench" }
+                      - { label: "Cpu", value: "cpu" }
+                      - { label: "Link", value: "link" }
+                      - { label: "Shield", value: "shield" }
+                      - { label: "Waves", value: "waves" }
+                      - { label: "Truck", value: "truck" }
+                      - { label: "Zap", value: "zap" }
+                      - { label: "Cog", value: "cog" }
+                      - { label: "Fuel", value: "fuel" }
+                      - { label: "Settings", value: "settings" }
+                      - { label: "Hard Hat", value: "hardHat" }
+                      - { label: "Scissors", value: "scissors" }
+                      - { label: "Package", value: "package" }
+                      - { label: "Pickaxe", value: "pickaxe" }
+                      - { label: "Anchor", value: "anchor" }
+                      - { label: "Sprout", value: "sprout" }
+                      - { label: "Layers", value: "layers" }
+                      - { label: "Map", value: "map" }
+                      - { label: "Ship", value: "ship" }
+                      - { label: "Check", value: "check" }
+                      - { label: "Badge Check", value: "badgeCheck" }
+                      - { label: "Tractor", value: "tractor" }
+                      - { label: "Crown", value: "crown" }
+                      - { label: "Ship Wheel", value: "shipWheel" }
+                      - { label: "Bird", value: "bird" }
+                      - { label: "Building2", value: "building2" }
+                      - { label: "Fish", value: "fish" }
+                      - { label: "Tree Pine", value: "treePine" }
+                      - { label: "Trees", value: "trees" }
+                      - { label: "Flag", value: "flag" }
+                      - { label: "Shovel", value: "shovel" }
+                      - { label: "Recycle", value: "recycle" }
+                      - { label: "Trophy", value: "trophy" }
+                      - { label: "Move", value: "move" }
+                      - { label: "Forklift", value: "forklift" }
+                      - { label: "Medal", value: "medal" }
+                      - { label: "Waves Ladder", value: "wavesLadder" }
+                      - { label: "Landmark", value: "landmark" }
+                      - { label: "Land Plot", value: "landPlot" }
+                      - { label: "Shield Check", value: "shieldCheck" }
+                      - { label: "Merge", value: "merge" }
+                      - { label: "Chevrons Up", value: "chevronsUp" }
+                      - { label: "Compass", value: "compass" }
+                      - { label: "Mountain", value: "mountain" }
+                      - { label: "Users", value: "users" }
+                      - { label: "Castle", value: "castle" }
                   - { label: "Title", name: "title", widget: "string" }
 
               - label: "Buttons"
@@ -1052,15 +1242,15 @@ collections:
                 required: false
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Href", name: "href", widget: "string" }
 
               - label: "Read More"
                 name: "readMore"
                 widget: "object"
                 required: false
                 fields:
-                  - { label: "Title", name: "title", widget: "string", required: false }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Href", name: "href", widget: "string" }
 
           - label: "How We Work"
             name: "howWeWork"
@@ -1071,44 +1261,67 @@ collections:
               - { label: "Content", name: "content", widget: "markdown" }
 
               - label: "Media"
-                name: "media"
-                widget: "object"
+                name: media
+                widget: list
                 required: false
-                fields:
-                  - { label: "Type", name: "type", widget: "select", options: ["image", "video", "beforeAfter"] }
-                  - { label: "Src", name: "src", widget: "image", required: false }
-                  - { label: "Alt", name: "alt", widget: "string", required: false }
-
-                  - label: "Video"
-                    name: "video"
-                    widget: "object"
-                    required: false
+                min: 0
+                max: 1
+                types:
+                  - label: "Image"
+                    name: image
+                    widget: object
                     fields:
-                      - { label: "Provider", name: "provider", widget: "select", options: ["youtube", "vimeo", "html"] }
-                      - { label: "Id", name: "id", widget: "string", required: false }
-                      - { label: "Src", name: "src", widget: "string", required: false }
-                      - { label: "Title", name: "title", widget: "string", required: false }
-
-                  - { label: "Before", name: "before", widget: "image", required: false }
-                  - { label: "After", name: "after", widget: "image", required: false }
-                  - { label: "Before Alt", name: "beforeAlt", widget: "string", required: false }
-                  - { label: "After Alt", name: "afterAlt", widget: "string", required: false }
-
+                    - { label: "Image", name: "src", widget: "image", choose_url: false }
+                    - { label: "Alt text", name: "alt", widget: "string", required: false }
+                  - label: "Video"
+                    name: video
+                    widget: object
+                    fields:
+                    - label: "Video source"
+                      name: video
+                      widget: list
+                      min: 1
+                      max: 1
+                      types:
+                      - label: "YouTube"
+                        name: youtube
+                        widget: object
+                        fields:
+                        - { label: "Video ID", name: "id", widget: "string" }
+                      - label: "Vimeo"
+                        name: vimeo
+                        widget: object
+                        fields:
+                        - { label: "Video ID", name: "id", widget: "string" }
+                      - label: "Uploaded video"
+                        name: html
+                        widget: object
+                        fields:
+                        - { label: "Video file", name: "src", widget: "file" }
+                        - { label: "Title", name: "title", widget: "string", required: false }
+                  - label: "Before and after"
+                    name: beforeAfter
+                    widget: object
+                    fields:
+                    - { label: "Before image", name: "before", widget: "image", choose_url: false }
+                    - { label: "Before alt text", name: "beforeAlt", widget: "string", required: false }
+                    - { label: "After image", name: "after", widget: "image", choose_url: false }
+                    - { label: "After alt text", name: "afterAlt", widget: "string", required: false }
               - label: "Buttons"
                 name: "buttons"
                 widget: "list"
                 required: false
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Href", name: "href", widget: "string" }
 
               - label: "Read More"
                 name: "readMore"
                 widget: "object"
                 required: false
                 fields:
-                  - { label: "Title", name: "title", widget: "string", required: false }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Href", name: "href", widget: "string" }
 
           - label: "Call To Action"
             name: "callToAction"
@@ -1123,7 +1336,7 @@ collections:
                 required: false
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Href", name: "href", widget: "string" }
 
       - file: "src/content/pages/servicesIndex.md"
         name: "servicesIndex"
@@ -1136,15 +1349,15 @@ collections:
             widget: object
             fields:
               - { label: "Title", name: "title", widget: "string" }
-              - { label: "Description", name: "description", widget: "markdown" }
-              - { label: "Image", name: "image", widget: "image", required: false }
+              - { label: "Description", name: "description", widget: "string" }
+              - { label: "Image", name: "image", widget: "image", choose_url: false, required: false }
           - label: "Hero"
             name: "hero"
             widget: object
             fields:
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Description", name: "description", widget: "markdown", required: false }
-              - { label: "Image", name: "image", widget: "image" }
+              - { label: "Image", name: "image", widget: "image", choose_url: false }
               - { label: "Alt", name: "alt", widget: "string", required: false }
               - label: "Buttons"
                 name: "buttons"
@@ -1152,7 +1365,7 @@ collections:
                 required: false
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Href", name: "href", widget: "string" }
           - label: "Site Specific"
             name: "siteSpecific"
             widget: object
@@ -1178,15 +1391,15 @@ collections:
                       - { label: "Eyebrow", name: "eyebrow", widget: "string", required: false }
                       - { label: "Title", name: "title", widget: "string" }
                       - { label: "Description", name: "description", widget: "markdown", required: false }
-                      - { label: "Image", name: "image", widget: "image", required: false }
+                      - { label: "Image", name: "image", widget: "image", choose_url: false, required: false }
                       - { label: "Href", name: "href", widget: "string", required: false }
               - label: "Read More"
                 name: "readMore"
                 widget: object
                 required: false
                 fields:
-                  - { label: "Title", name: "title", widget: "string", required: false }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Href", name: "href", widget: "string" }
           - label: "Call To Action"
             name: "callToAction"
             widget: object
@@ -1200,7 +1413,7 @@ collections:
                 required: false
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Href", name: "href", widget: "string" }
 
       - file: "src/content/pages/weed-identification-guide.md"
         name: "weedIdentificationGuide"
@@ -1213,15 +1426,15 @@ collections:
             widget: object
             fields:
               - { label: "Title", name: "title", widget: "string" }
-              - { label: "Description", name: "description", widget: "markdown" }
-              - { label: "Image", name: "image", widget: "image", required: false }
+              - { label: "Description", name: "description", widget: "string" }
+              - { label: "Image", name: "image", widget: "image", choose_url: false, required: false }
           - label: "Hero"
             name: "hero"
             widget: object
             fields:
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Description", name: "description", widget: "markdown", required: false }
-              - { label: "Image", name: "image", widget: "image" }
+              - { label: "Image", name: "image", widget: "image", choose_url: false }
               - { label: "Alt", name: "alt", widget: "string", required: false }
               - label: "Buttons"
                 name: "buttons"
@@ -1229,7 +1442,7 @@ collections:
                 required: false
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Href", name: "href", widget: "string" }
           - label: "Guide"
             name: "guide"
             widget: object
@@ -1244,15 +1457,15 @@ collections:
                   - { label: "Eyebrow", name: "eyebrow", widget: "string", required: false }
                   - { label: "Title", name: "title", widget: "string" }
                   - { label: "Description", name: "description", widget: "markdown", required: false }
-                  - { label: "Image", name: "image", widget: "image", required: false }
+                  - { label: "Image", name: "image", widget: "image", choose_url: false, required: false }
                   - { label: "Href", name: "href", widget: "string", required: false }
               - label: "Read More"
                 name: "readMore"
                 widget: object
                 required: false
                 fields:
-                  - { label: "Title", name: "title", widget: "string", required: false }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Href", name: "href", widget: "string" }
           - label: "Margins"
             name: "margins"
             widget: object
@@ -1267,15 +1480,15 @@ collections:
                   - { label: "Eyebrow", name: "eyebrow", widget: "string", required: false }
                   - { label: "Title", name: "title", widget: "string" }
                   - { label: "Description", name: "description", widget: "markdown", required: false }
-                  - { label: "Image", name: "image", widget: "image", required: false }
+                  - { label: "Image", name: "image", widget: "image", choose_url: false, required: false }
                   - { label: "Href", name: "href", widget: "string", required: false }
               - label: "Read More"
                 name: "readMore"
                 widget: object
                 required: false
                 fields:
-                  - { label: "Title", name: "title", widget: "string", required: false }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Href", name: "href", widget: "string" }
           - label: "Call To Action"
             name: "callToAction"
             widget: object
@@ -1289,7 +1502,7 @@ collections:
                 required: false
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Href", name: "href", widget: "string" }
 
       - file: "src/content/pages/truxor.md"
         name: "truxor"
@@ -1302,8 +1515,8 @@ collections:
             widget: "object"
             fields:
               - { label: "Title", name: "title", widget: "string" }
-              - { label: "Description", name: "description", widget: "markdown" }
-              - { label: "Image", name: "image", widget: "image", required: false }
+              - { label: "Description", name: "description", widget: "string" }
+              - { label: "Image", name: "image", widget: "image", choose_url: false, required: false }
 
           - label: "Hero"
             name: "hero"
@@ -1311,7 +1524,7 @@ collections:
             fields:
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Description", name: "description", widget: "markdown", required: false }
-              - { label: "Image", name: "image", widget: "image" }
+              - { label: "Image", name: "image", widget: "image", choose_url: false }
               - { label: "Alt", name: "alt", widget: "string", required: false }
               - label: "Buttons"
                 name: "buttons"
@@ -1319,7 +1532,7 @@ collections:
                 required: false
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Href", name: "href", widget: "string" }
 
           - label: "Truxor Expertise"
             name: "truxorExpertise"
@@ -1330,33 +1543,67 @@ collections:
               - { label: "Content", name: "content", widget: "markdown" }
 
               - label: "Media"
-                name: "media"
-                widget: "object"
+                name: media
+                widget: list
                 required: false
-                fields:
-                  - { label: "Type", name: "type", widget: "select", options: ["image", "beforeAfter"] }
-                  - { label: "Src", name: "src", widget: "image", required: false }
-                  - { label: "Alt", name: "alt", widget: "string", required: false }
-                  - { label: "Before", name: "before", widget: "image", required: false }
-                  - { label: "After", name: "after", widget: "image", required: false }
-                  - { label: "Before Alt", name: "beforeAlt", widget: "string", required: false }
-                  - { label: "After Alt", name: "afterAlt", widget: "string", required: false }
-
+                min: 0
+                max: 1
+                types:
+                  - label: "Image"
+                    name: image
+                    widget: object
+                    fields:
+                    - { label: "Image", name: "src", widget: "image", choose_url: false }
+                    - { label: "Alt text", name: "alt", widget: "string", required: false }
+                  - label: "Video"
+                    name: video
+                    widget: object
+                    fields:
+                    - label: "Video source"
+                      name: video
+                      widget: list
+                      min: 1
+                      max: 1
+                      types:
+                      - label: "YouTube"
+                        name: youtube
+                        widget: object
+                        fields:
+                        - { label: "Video ID", name: "id", widget: "string" }
+                      - label: "Vimeo"
+                        name: vimeo
+                        widget: object
+                        fields:
+                        - { label: "Video ID", name: "id", widget: "string" }
+                      - label: "Uploaded video"
+                        name: html
+                        widget: object
+                        fields:
+                        - { label: "Video file", name: "src", widget: "file" }
+                        - { label: "Title", name: "title", widget: "string", required: false }
+                  - label: "Before and after"
+                    name: beforeAfter
+                    widget: object
+                    fields:
+                    - { label: "Before image", name: "before", widget: "image", choose_url: false }
+                    - { label: "Before alt text", name: "beforeAlt", widget: "string", required: false }
+                    - { label: "After image", name: "after", widget: "image", choose_url: false }
+                    - { label: "After alt text", name: "afterAlt", widget: "string", required: false }
               - label: "Buttons"
                 name: "buttons"
                 widget: "list"
                 required: false
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Href", name: "href", widget: "string" }
 
               - label: "Read More"
                 name: "readMore"
                 widget: "object"
                 required: false
                 fields:
-                  - { label: "Title", name: "title", widget: "string", required: false }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Href", name: "href", widget: "string" }
 
           - label: "Capabilities"
             name: "capabilities"
@@ -1367,19 +1614,52 @@ collections:
               - { label: "Description", name: "description", widget: "markdown", required: false }
 
               - label: "Media"
-                name: "media"
-                widget: "object"
-                required: false
-                fields:
-                  - { label: "Type", name: "type", widget: "select", options: ["image", "beforeAfter"] }
-                  - { label: "Src", name: "src", widget: "image", required: false }
-                  - { label: "Alt", name: "alt", widget: "string", required: false }
-                  - { label: "Before", name: "before", widget: "image", required: false }
-                  - { label: "After", name: "after", widget: "image", required: false }
-                  - { label: "Before Alt", name: "beforeAlt", widget: "string", required: false }
-                  - { label: "After Alt", name: "afterAlt", widget: "string", required: false }
-
-              - { label: "Alt", name: "alt", widget: "string", required: false }
+                name: media
+                widget: list
+                required: true
+                min: 1
+                max: 1
+                types:
+                  - label: "Image"
+                    name: image
+                    widget: object
+                    fields:
+                    - { label: "Image", name: "src", widget: "image", choose_url: false }
+                    - { label: "Alt text", name: "alt", widget: "string", required: false }
+                  - label: "Video"
+                    name: video
+                    widget: object
+                    fields:
+                    - label: "Video source"
+                      name: video
+                      widget: list
+                      min: 1
+                      max: 1
+                      types:
+                      - label: "YouTube"
+                        name: youtube
+                        widget: object
+                        fields:
+                        - { label: "Video ID", name: "id", widget: "string" }
+                      - label: "Vimeo"
+                        name: vimeo
+                        widget: object
+                        fields:
+                        - { label: "Video ID", name: "id", widget: "string" }
+                      - label: "Uploaded video"
+                        name: html
+                        widget: object
+                        fields:
+                        - { label: "Video file", name: "src", widget: "file" }
+                        - { label: "Title", name: "title", widget: "string", required: false }
+                  - label: "Before and after"
+                    name: beforeAfter
+                    widget: object
+                    fields:
+                    - { label: "Before image", name: "before", widget: "image", choose_url: false }
+                    - { label: "Before alt text", name: "beforeAlt", widget: "string", required: false }
+                    - { label: "After image", name: "after", widget: "image", choose_url: false }
+                    - { label: "After alt text", name: "afterAlt", widget: "string", required: false }
 
               - label: "Items"
                 name: "items"
@@ -1389,53 +1669,54 @@ collections:
                     name: "icon"
                     widget: "select"
                     options:
-                      - "leaf"
-                      - "gauge"
-                      - "wrench"
-                      - "cpu"
-                      - "link"
-                      - "shield"
-                      - "waves"
-                      - "truck"
-                      - "zap"
-                      - "cog"
-                      - "fuel"
-                      - "settings"
-                      - "hardHat"
-                      - "scissors"
-                      - "package"
-                      - "pickaxe"
-                      - "anchor"
-                      - "sprout"
-                      - "layers"
-                      - "map"
-                      - "ship"
-                      - "check"
-                      - "badgeCheck"
-                      - "tractor"
-                      - "crown"
-                      - "shipWheel"
-                      - "bird"
-                      - "building2"
-                      - "fish"
-                      - "treePine"
-                      - "trees"
-                      - "flag"
-                      - "shovel"
-                      - "recycle"
-                      - "trophy"
-                      - "move"
-                      - "forklift"
-                      - "medal"
-                      - "wavesLadder"
-                      - "landmark"
-                      - "landPlot"
-                      - "shieldCheck"
-                      - "merge"
-                      - "chevronsUp"
-                      - "compass"
-                      - "mountain"
-                      - "users"
+                      - { label: "Leaf", value: "leaf" }
+                      - { label: "Gauge", value: "gauge" }
+                      - { label: "Wrench", value: "wrench" }
+                      - { label: "Cpu", value: "cpu" }
+                      - { label: "Link", value: "link" }
+                      - { label: "Shield", value: "shield" }
+                      - { label: "Waves", value: "waves" }
+                      - { label: "Truck", value: "truck" }
+                      - { label: "Zap", value: "zap" }
+                      - { label: "Cog", value: "cog" }
+                      - { label: "Fuel", value: "fuel" }
+                      - { label: "Settings", value: "settings" }
+                      - { label: "Hard Hat", value: "hardHat" }
+                      - { label: "Scissors", value: "scissors" }
+                      - { label: "Package", value: "package" }
+                      - { label: "Pickaxe", value: "pickaxe" }
+                      - { label: "Anchor", value: "anchor" }
+                      - { label: "Sprout", value: "sprout" }
+                      - { label: "Layers", value: "layers" }
+                      - { label: "Map", value: "map" }
+                      - { label: "Ship", value: "ship" }
+                      - { label: "Check", value: "check" }
+                      - { label: "Badge Check", value: "badgeCheck" }
+                      - { label: "Tractor", value: "tractor" }
+                      - { label: "Crown", value: "crown" }
+                      - { label: "Ship Wheel", value: "shipWheel" }
+                      - { label: "Bird", value: "bird" }
+                      - { label: "Building2", value: "building2" }
+                      - { label: "Fish", value: "fish" }
+                      - { label: "Tree Pine", value: "treePine" }
+                      - { label: "Trees", value: "trees" }
+                      - { label: "Flag", value: "flag" }
+                      - { label: "Shovel", value: "shovel" }
+                      - { label: "Recycle", value: "recycle" }
+                      - { label: "Trophy", value: "trophy" }
+                      - { label: "Move", value: "move" }
+                      - { label: "Forklift", value: "forklift" }
+                      - { label: "Medal", value: "medal" }
+                      - { label: "Waves Ladder", value: "wavesLadder" }
+                      - { label: "Landmark", value: "landmark" }
+                      - { label: "Land Plot", value: "landPlot" }
+                      - { label: "Shield Check", value: "shieldCheck" }
+                      - { label: "Merge", value: "merge" }
+                      - { label: "Chevrons Up", value: "chevronsUp" }
+                      - { label: "Compass", value: "compass" }
+                      - { label: "Mountain", value: "mountain" }
+                      - { label: "Users", value: "users" }
+                      - { label: "Castle", value: "castle" }
                   - { label: "Title", name: "title", widget: "string" }
 
               - label: "Buttons"
@@ -1444,15 +1725,15 @@ collections:
                 required: false
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Href", name: "href", widget: "string" }
 
               - label: "Read More"
                 name: "readMore"
                 widget: "object"
                 required: false
                 fields:
-                  - { label: "Title", name: "title", widget: "string", required: false }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Href", name: "href", widget: "string" }
 
           - label: "Aquaclear and Truxor"
             name: "aquaclearAndTruxor"
@@ -1463,33 +1744,67 @@ collections:
               - { label: "Content", name: "content", widget: "markdown" }
 
               - label: "Media"
-                name: "media"
-                widget: "object"
+                name: media
+                widget: list
                 required: false
-                fields:
-                  - { label: "Type", name: "type", widget: "select", options: ["image", "beforeAfter"] }
-                  - { label: "Src", name: "src", widget: "image", required: false }
-                  - { label: "Alt", name: "alt", widget: "string", required: false }
-                  - { label: "Before", name: "before", widget: "image", required: false }
-                  - { label: "After", name: "after", widget: "image", required: false }
-                  - { label: "Before Alt", name: "beforeAlt", widget: "string", required: false }
-                  - { label: "After Alt", name: "afterAlt", widget: "string", required: false }
-
+                min: 0
+                max: 1
+                types:
+                  - label: "Image"
+                    name: image
+                    widget: object
+                    fields:
+                    - { label: "Image", name: "src", widget: "image", choose_url: false }
+                    - { label: "Alt text", name: "alt", widget: "string", required: false }
+                  - label: "Video"
+                    name: video
+                    widget: object
+                    fields:
+                    - label: "Video source"
+                      name: video
+                      widget: list
+                      min: 1
+                      max: 1
+                      types:
+                      - label: "YouTube"
+                        name: youtube
+                        widget: object
+                        fields:
+                        - { label: "Video ID", name: "id", widget: "string" }
+                      - label: "Vimeo"
+                        name: vimeo
+                        widget: object
+                        fields:
+                        - { label: "Video ID", name: "id", widget: "string" }
+                      - label: "Uploaded video"
+                        name: html
+                        widget: object
+                        fields:
+                        - { label: "Video file", name: "src", widget: "file" }
+                        - { label: "Title", name: "title", widget: "string", required: false }
+                  - label: "Before and after"
+                    name: beforeAfter
+                    widget: object
+                    fields:
+                    - { label: "Before image", name: "before", widget: "image", choose_url: false }
+                    - { label: "Before alt text", name: "beforeAlt", widget: "string", required: false }
+                    - { label: "After image", name: "after", widget: "image", choose_url: false }
+                    - { label: "After alt text", name: "afterAlt", widget: "string", required: false }
               - label: "Buttons"
                 name: "buttons"
                 widget: "list"
                 required: false
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Href", name: "href", widget: "string" }
 
               - label: "Read More"
                 name: "readMore"
                 widget: "object"
                 required: false
                 fields:
-                  - { label: "Title", name: "title", widget: "string", required: false }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Href", name: "href", widget: "string" }
 
           - label: "Call To Action"
             name: "callToAction"
@@ -1504,7 +1819,7 @@ collections:
                 required: false
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Href", name: "href", widget: "string" }
 
       - file: "src/content/pages/caseStudiesIndex.md"
         name: "caseStudiesIndex"
@@ -1517,15 +1832,15 @@ collections:
             widget: object
             fields:
               - { label: "Title", name: "title", widget: "string" }
-              - { label: "Description", name: "description", widget: "markdown" }
-              - { label: "Image", name: "image", widget: "image", required: false }
+              - { label: "Description", name: "description", widget: "string" }
+              - { label: "Image", name: "image", widget: "image", choose_url: false, required: false }
           - label: "Hero"
             name: "hero"
             widget: object
             fields:
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Description", name: "description", widget: "markdown", required: false }
-              - { label: "Image", name: "image", widget: "image" }
+              - { label: "Image", name: "image", widget: "image", choose_url: false }
               - { label: "Alt", name: "alt", widget: "string", required: false }
               - label: "Buttons"
                 name: "buttons"
@@ -1533,7 +1848,7 @@ collections:
                 required: false
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Href", name: "href", widget: "string" }
 
       - file: "src/content/pages/clients.md"
         name: "clients"
@@ -1541,32 +1856,28 @@ collections:
         media_folder: "../../assets/images"
         public_folder: "../../assets/images"
         fields:
-          - { label: "Title", name: "title", widget: "string" }
 
           - label: "SEO"
             name: "seo"
             widget: "object"
             fields:
               - { label: "Title", name: "title", widget: "string" }
-              - { label: "Description", name: "description", widget: "markdown" }
-              - { label: "Image", name: "image", widget: "image", required: false }
+              - { label: "Description", name: "description", widget: "string" }
+              - { label: "Image", name: "image", widget: "image", choose_url: false, required: false }
 
-          - label: "Hero"
+          - label: "Page Heading"
             name: "hero"
             widget: "object"
             fields:
-              - { label: "Eyebrow", name: "eyebrow", widget: "string", required: false }
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Description", name: "description", widget: "markdown", required: false }
-              - { label: "Image", name: "image", widget: "image" }
-              - { label: "Alt", name: "alt", widget: "string", required: false }
               - label: "Buttons"
                 name: "buttons"
                 widget: "list"
                 required: false
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Href", name: "href", widget: "string" }
 
           - label: "Trusted By"
             name: "trustedBy"
@@ -1581,7 +1892,7 @@ collections:
                 widget: "object"
                 fields:
                   - { label: "Type", name: "type", widget: "hidden", default: "image" }
-                  - { label: "Src", name: "src", widget: "image" }
+                  - { label: "Src", name: "src", widget: "image", choose_url: false }
                   - { label: "Alt", name: "alt", widget: "string" }
 
               - label: "Items"
@@ -1592,53 +1903,54 @@ collections:
                     name: "icon"
                     widget: "select"
                     options:
-                      - "leaf"
-                      - "gauge"
-                      - "wrench"
-                      - "cpu"
-                      - "link"
-                      - "shield"
-                      - "waves"
-                      - "truck"
-                      - "zap"
-                      - "cog"
-                      - "fuel"
-                      - "settings"
-                      - "hardHat"
-                      - "scissors"
-                      - "package"
-                      - "pickaxe"
-                      - "anchor"
-                      - "sprout"
-                      - "layers"
-                      - "map"
-                      - "ship"
-                      - "check"
-                      - "badgeCheck"
-                      - "tractor"
-                      - "crown"
-                      - "shipWheel"
-                      - "bird"
-                      - "building2"
-                      - "fish"
-                      - "treePine"
-                      - "trees"
-                      - "flag"
-                      - "shovel"
-                      - "recycle"
-                      - "trophy"
-                      - "move"
-                      - "forklift"
-                      - "medal"
-                      - "wavesLadder"
-                      - "landmark"
-                      - "landPlot"
-                      - "shieldCheck"
-                      - "merge"
-                      - "chevronsUp"
-                      - "compass"
-                      - "mountain"
-                      - "users"
+                      - { label: "Leaf", value: "leaf" }
+                      - { label: "Gauge", value: "gauge" }
+                      - { label: "Wrench", value: "wrench" }
+                      - { label: "Cpu", value: "cpu" }
+                      - { label: "Link", value: "link" }
+                      - { label: "Shield", value: "shield" }
+                      - { label: "Waves", value: "waves" }
+                      - { label: "Truck", value: "truck" }
+                      - { label: "Zap", value: "zap" }
+                      - { label: "Cog", value: "cog" }
+                      - { label: "Fuel", value: "fuel" }
+                      - { label: "Settings", value: "settings" }
+                      - { label: "Hard Hat", value: "hardHat" }
+                      - { label: "Scissors", value: "scissors" }
+                      - { label: "Package", value: "package" }
+                      - { label: "Pickaxe", value: "pickaxe" }
+                      - { label: "Anchor", value: "anchor" }
+                      - { label: "Sprout", value: "sprout" }
+                      - { label: "Layers", value: "layers" }
+                      - { label: "Map", value: "map" }
+                      - { label: "Ship", value: "ship" }
+                      - { label: "Check", value: "check" }
+                      - { label: "Badge Check", value: "badgeCheck" }
+                      - { label: "Tractor", value: "tractor" }
+                      - { label: "Crown", value: "crown" }
+                      - { label: "Ship Wheel", value: "shipWheel" }
+                      - { label: "Bird", value: "bird" }
+                      - { label: "Building2", value: "building2" }
+                      - { label: "Fish", value: "fish" }
+                      - { label: "Tree Pine", value: "treePine" }
+                      - { label: "Trees", value: "trees" }
+                      - { label: "Flag", value: "flag" }
+                      - { label: "Shovel", value: "shovel" }
+                      - { label: "Recycle", value: "recycle" }
+                      - { label: "Trophy", value: "trophy" }
+                      - { label: "Move", value: "move" }
+                      - { label: "Forklift", value: "forklift" }
+                      - { label: "Medal", value: "medal" }
+                      - { label: "Waves Ladder", value: "wavesLadder" }
+                      - { label: "Landmark", value: "landmark" }
+                      - { label: "Land Plot", value: "landPlot" }
+                      - { label: "Shield Check", value: "shieldCheck" }
+                      - { label: "Merge", value: "merge" }
+                      - { label: "Chevrons Up", value: "chevronsUp" }
+                      - { label: "Compass", value: "compass" }
+                      - { label: "Mountain", value: "mountain" }
+                      - { label: "Users", value: "users" }
+                      - { label: "Castle", value: "castle" }
                   - { label: "Title", name: "title", widget: "string" }
 
               - label: "Buttons"
@@ -1647,15 +1959,15 @@ collections:
                 required: false
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Href", name: "href", widget: "string" }
 
               - label: "Read More"
                 name: "readMore"
                 widget: "object"
                 required: false
                 fields:
-                  - { label: "Title", name: "title", widget: "string", required: false }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Href", name: "href", widget: "string" }
 
           - label: "Testimonials"
             name: "testimonials"
@@ -1683,7 +1995,7 @@ collections:
                       - { label: "Author", name: "author", widget: "string" }
                       - { label: "Role", name: "role", widget: "string", required: false }
                       - { label: "Company", name: "company", widget: "string", required: false }
-                      - { label: "Avatar", name: "avatar", widget: "image", required: false }
+                      - { label: "Avatar", name: "avatar", widget: "image", choose_url: false, required: false }
                       - { label: "Rating", name: "rating", widget: "number", required: false }
 
               - label: "Read More"
@@ -1691,8 +2003,8 @@ collections:
                 widget: "object"
                 required: false
                 fields:
-                  - { label: "Title", name: "title", widget: "string", required: false }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Href", name: "href", widget: "string" }
 
           - label: "Call To Action"
             name: "callToAction"
@@ -1707,7 +2019,7 @@ collections:
                 required: false
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Href", name: "href", widget: "string" }
 
       - file: "src/content/pages/contact.md"
         name: "contact"
@@ -1720,8 +2032,8 @@ collections:
             widget: object
             fields:
               - { label: "Title", name: "title", widget: "string" }
-              - { label: "Description", name: "description", widget: "markdown" }
-              - { label: "Image", name: "image", widget: "image", required: false }
+              - { label: "Description", name: "description", widget: "string" }
+              - { label: "Image", name: "image", widget: "image", choose_url: false, required: false }
           - label: "Get In Touch"
             name: "getInTouch"
             widget: object
@@ -1742,7 +2054,7 @@ collections:
                 required: false
                 fields:
                   - { label: "Title", name: "title", widget: "string" }
-                  - { label: "Href", name: "href", widget: "string", required: false }
+                  - { label: "Href", name: "href", widget: "string" }
 
       - file: "src/content/pages/gallery.md"
         name: "gallery"
@@ -1755,8 +2067,8 @@ collections:
             widget: "object"
             fields:
               - { label: "Title", name: "title", widget: "string" }
-              - { label: "Description", name: "description", widget: "markdown" }
-              - { label: "Image", name: "image", widget: "image", required: false }
+              - { label: "Description", name: "description", widget: "string" }
+              - { label: "Image", name: "image", widget: "image", choose_url: false, required: false }
 
           - label: "Page Header"
             name: "pageHeader"
@@ -1776,7 +2088,7 @@ collections:
                 fields:
                   - { label: "Client", name: "client", widget: "string" }
                   - { label: "Location", name: "location", widget: "string" }
-                  - { label: "Date", name: "date", widget: "string" }
+                  - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, picker_utc: true }
                   - label: "Services"
                     name: "services"
                     widget: "list"
@@ -1812,32 +2124,110 @@ collections:
                         - "public-private-lakes-ponds"
 
               - label: "Media"
-                name: "media"
-                widget: "object"
-                fields:
-                  - { label: "Type", name: "type", widget: "select", options: ["image", "video", "beforeAfter"] }
-
-                  - label: "Src"
-                    name: "src"
-                    widget: "image"
-                    required: false
-
-                  - label: "Alt"
-                    name: "alt"
-                    widget: "string"
-                    required: false
-
-                  - label: "Video"
-                    name: "video"
-                    widget: "object"
-                    required: false
+                name: media
+                widget: list
+                required: true
+                min: 1
+                max: 1
+                types:
+                  - label: "Image"
+                    name: image
+                    widget: object
                     fields:
-                      - { label: "Provider", name: "provider", widget: "select", options: ["youtube", "vimeo", "html"] }
-                      - { label: "Id", name: "id", widget: "string", required: false }
-                      - { label: "Src", name: "src", widget: "string", required: false }
-                      - { label: "Title", name: "title", widget: "string", required: false }
+                    - { label: "Image", name: "src", widget: "image", choose_url: false }
+                    - { label: "Alt text", name: "alt", widget: "string", required: false }
+                  - label: "Video"
+                    name: video
+                    widget: object
+                    fields:
+                    - label: "Video source"
+                      name: video
+                      widget: list
+                      min: 1
+                      max: 1
+                      types:
+                      - label: "YouTube"
+                        name: youtube
+                        widget: object
+                        fields:
+                        - { label: "Video ID", name: "id", widget: "string" }
+                      - label: "Vimeo"
+                        name: vimeo
+                        widget: object
+                        fields:
+                        - { label: "Video ID", name: "id", widget: "string" }
+                      - label: "Uploaded video"
+                        name: html
+                        widget: object
+                        fields:
+                        - { label: "Video file", name: "src", widget: "file" }
+                        - { label: "Title", name: "title", widget: "string", required: false }
+                  - label: "Before and after"
+                    name: beforeAfter
+                    widget: object
+                    fields:
+                    - { label: "Before image", name: "before", widget: "image", choose_url: false }
+                    - { label: "Before alt text", name: "beforeAlt", widget: "string", required: false }
+                    - { label: "After image", name: "after", widget: "image", choose_url: false }
+                    - { label: "After alt text", name: "afterAlt", widget: "string", required: false }
 
-                  - { label: "Before", name: "before", widget: "image", required: false }
-                  - { label: "After", name: "after", widget: "image", required: false }
-                  - { label: "Before Alt", name: "beforeAlt", widget: "string", required: false }
-                  - { label: "After Alt", name: "afterAlt", widget: "string", required: false }
+  - name: "contactDetails"
+    label: "Contact Details"
+    format: "json"
+    files:
+      - file: "src/config/contact.json"
+        name: "contactDetails"
+        label: "Contact Details"
+        fields:
+          - label: "Mobile phone"
+            name: "mobile"
+            widget: "string"
+            required: true
+            pattern: ['^[+0-9(). -]{7,25}$', "Enter a valid phone number using digits and common phone punctuation."]
+          - label: "Office phone"
+            name: "phone"
+            widget: "string"
+            required: true
+            pattern: ['^[+0-9(). -]{7,25}$', "Enter a valid phone number using digits and common phone punctuation."]
+          - label: "Street address"
+            name: "street"
+            widget: "string"
+            required: true
+            pattern: ['.*\S.*', "Enter the street address."]
+          - label: "Town or locality"
+            name: "town"
+            widget: "string"
+            required: true
+            pattern: ['.*\S.*', "Enter a town or locality."]
+          - label: "Country"
+            name: "country"
+            widget: "string"
+            required: true
+            pattern: ['.*\S.*', "Enter a country."]
+          - label: "Postcode"
+            name: "postCode"
+            widget: "string"
+            required: true
+            pattern: ['.*\S.*', "Enter a postcode."]
+          - label: "Social media links"
+            name: "social"
+            widget: "object"
+            fields:
+              - label: "Facebook profile URL"
+                name: "facebook"
+                widget: "string"
+                required: false
+                hint: "Use a full link beginning with https://. Leave blank to hide this link."
+                pattern: ['^https?://\S+$', "Enter a full URL beginning with http:// or https://."]
+              - label: "LinkedIn profile URL"
+                name: "linkedin"
+                widget: "string"
+                required: false
+                hint: "Use a full link beginning with https://. Leave blank to hide this link."
+                pattern: ['^https?://\S+$', "Enter a full URL beginning with http:// or https://."]
+              - label: "X profile URL"
+                name: "x"
+                widget: "string"
+                required: false
+                hint: "Use a full link beginning with https://. Leave blank to hide this link."
+                pattern: ['^https?://\S+$', "Enter a full URL beginning with http:// or https://."]

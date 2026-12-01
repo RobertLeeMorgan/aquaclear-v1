@@ -1,5 +1,4 @@
 ---
-title: Water Lily Management
 seo:
   title: Water Lily Management
   description: Specialist water lily cutting and root and rhizome removal using Truxor amphibious equipment to control excessive growth while maintaining healthy aquatic habitats.
@@ -21,11 +20,11 @@ overview:
     description: |
       Water lilies are a valuable feature of many UK lakes and ponds, but excessive growth can gradually cover open water and outcompete other aquatic plants.
     media:
-      type: beforeAfter
-      before: ../../assets/images/before/lilies.jpg
-      after: ../../assets/images/after/lilies.jpg
-      beforeAlt: Water lilies covering a watercourse before cutting
-      afterAlt: Water lilies after targeted cutting and clearance
+      - type: beforeAfter
+        before: ../../assets/images/before/lilies.jpg
+        after: ../../assets/images/after/lilies.jpg
+        beforeAlt: Water lilies covering a watercourse before cutting
+        afterAlt: Water lilies after targeted cutting and clearance
     items:
       - icon: leaf
         title: Cover large areas of open water
@@ -51,31 +50,31 @@ overview:
 
           Cutting provides an effective way to manage growth during the warmer months, but it is generally a temporary solution because the underlying root and rhizome systems remain in place.
         media:
-          type: beforeAfter
-          before: ../../assets/images/before/lilies2.jpg
-          after: ../../assets/images/after/lilies2.jpg
-          beforeAlt: Water lilies covering a watercourse before cutting
-          afterAlt: Water lilies after targeted cutting and clearance
+          - type: beforeAfter
+            before: ../../assets/images/before/lilies2.jpg
+            after: ../../assets/images/after/lilies2.jpg
+            beforeAlt: Water lilies covering a watercourse before cutting
+            afterAlt: Water lilies after targeted cutting and clearance
       - title: Root & Rhizome Removal
         content: |
           Water lilies develop extensive root and rhizome systems beneath the water surface. Where excessive growth is becoming increasingly difficult to manage through cutting alone, these can be physically removed to provide a more lasting solution.
 
           Grip rakes and grab buckets can reach below the water surface and remove the underlying rhizome material. This approach is slower and more intensive than cutting, but can be appropriate where particular areas need to be cleared more permanently.
         media:
-          type: beforeAfter
-          before: ../../assets/images/before/lilies3.jpg
-          after: ../../assets/images/after/lilies3.jpg
-          beforeAlt: Dense water lily growth before root and rhizome removal
-          afterAlt: Watercourse after water lily root and rhizome removal
+          - type: beforeAfter
+            before: ../../assets/images/before/lilies3.jpg
+            after: ../../assets/images/after/lilies3.jpg
+            beforeAlt: Dense water lily growth before root and rhizome removal
+            afterAlt: Watercourse after water lily root and rhizome removal
       - title: Maintaining a Healthy Balance
         content: |
           Water lilies can provide valuable habitat and are an important part of a healthy aquatic environment, so complete removal is rarely necessary. Our precision cutting equipment and the manoeuvrability of the Truxor allow selected areas to be cleared while leaving other growth untouched.
 
           Every watercourse has different requirements, and water lily control can often form part of wider maintenance works carried out during the same visit.
         media:
-          type: image
-          src: ../../assets/images/before/lilies4.jpg
-          alt: A lake with water lilies in balance
+          - type: image
+            src: ../../assets/images/before/lilies4.jpg
+            alt: A lake with water lilies in balance
   - type: cards
     eyebrow: Related Services
     title: Other Aquatic Weed Control

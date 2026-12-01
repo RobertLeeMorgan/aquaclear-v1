@@ -1,5 +1,4 @@
 ---
-title: Invasive Species Removal
 seo:
   title: Invasive Species Removal
   description: Specialist cutting, removal, and control of invasive aquatic plant species using Truxor amphibious equipment across the UK.
@@ -21,11 +20,11 @@ overview:
     description: |
       Invasive aquatic plants are non-native species that have been introduced outside their natural range and can spread rapidly once established in UK waterways. They can outcompete native species and alter the balance of an entire watercourse.
     media:
-      type: beforeAfter
-      before: ../../assets/images/before/cutting1.jpg
-      after: ../../assets/images/after/cutting1.jpg
-      beforeAlt: Dense aquatic vegetation covering the watercourse
-      afterAlt: Watercourse after invasive vegetation has been cleared
+      - type: beforeAfter
+        before: ../../assets/images/before/cutting1.jpg
+        after: ../../assets/images/after/cutting1.jpg
+        beforeAlt: Dense aquatic vegetation covering the watercourse
+        afterAlt: Watercourse after invasive vegetation has been cleared
     items:
       - icon: leaf
         title: Outcompete native plant species
@@ -49,44 +48,44 @@ overview:
 
           Cut material is collected and, where appropriate, left temporarily on the bank to allow invertebrates to return to the water before the vegetation is removed from site.
         media:
-          type: beforeAfter
-          before: ../../assets/images/before/cutting2.jpg
-          after: ../../assets/images/after/cutting2.jpg
-          beforeAlt: Dense aquatic vegetation before cutting and clearance
-          afterAlt: Watercourse after invasive vegetation has been cut and cleared
+          - type: beforeAfter
+            before: ../../assets/images/before/cutting2.jpg
+            after: ../../assets/images/after/cutting2.jpg
+            beforeAlt: Dense aquatic vegetation before cutting and clearance
+            afterAlt: Watercourse after invasive vegetation has been cut and cleared
       - title: Preventing Spread
         content: |
           Particular care is taken to minimise fragmentation during removal, as small pieces of some invasive plants can survive and establish new growth elsewhere.
 
           We remove as much cut material as possible from the watercourse and plan the handling and disposal of vegetation to reduce the risk of further spread and re-establishment.
         media:
-          type: beforeAfter
-          before: ../../assets/images/before/featured4.jpg
-          after: ../../assets/images/after/featured4.jpg
-          beforeAlt: Dense invasive vegetation growing across the watercourse
-          afterAlt: Watercourse after invasive vegetation has been removed
+          - type: beforeAfter
+            before: ../../assets/images/before/featured4.jpg
+            after: ../../assets/images/after/featured4.jpg
+            beforeAlt: Dense invasive vegetation growing across the watercourse
+            afterAlt: Watercourse after invasive vegetation has been removed
       - title: Machinery Hygiene
         content: |
           Our machinery is cleaned and inspected after working with invasive species to remove plant fragments and reduce the risk of transferring invasive material between waterways.
 
           Careful cleaning between sites is an important part of working responsibly with invasive aquatic vegetation and helps prevent cross-contamination.
         media:
-          type: beforeAfter
-          before: ../../assets/images/before/invasive1.jpg
-          after: ../../assets/images/after/invasive1.jpg
-          beforeAlt: Invasive aquatic vegetation collected during removal
-          afterAlt: Cleared watercourse following invasive vegetation removal
+          - type: beforeAfter
+            before: ../../assets/images/before/invasive1.jpg
+            after: ../../assets/images/after/invasive1.jpg
+            beforeAlt: Invasive aquatic vegetation collected during removal
+            afterAlt: Cleared watercourse following invasive vegetation removal
       - title: Ongoing Control
         content: |
           Invasive aquatic species often require continued management rather than a single clearance operation. We can recommend practical ways for clients to monitor and manage regrowth after the initial work has been completed.
 
           The timing and frequency of follow-up work will depend on the species, extent of the infestation, and conditions at the site.
         media:
-          type: beforeAfter
-          before: ../../assets/images/before/invasive.jpg
-          after: ../../assets/images/after/invasive.jpg
-          beforeAlt: Regrowth of invasive aquatic vegetation in the watercourse
-          afterAlt: Watercourse following further invasive vegetation management
+          - type: beforeAfter
+            before: ../../assets/images/before/invasive.jpg
+            after: ../../assets/images/after/invasive.jpg
+            beforeAlt: Regrowth of invasive aquatic vegetation in the watercourse
+            afterAlt: Watercourse following further invasive vegetation management
   - type: accordionSection
     eyebrow: Species Specific
     title: Different Species Require Different Approaches
@@ -103,9 +102,9 @@ overview:
 
                   Cutting earlier in the season can help reduce growth during the warmer months, although a second cut may be required where vegetation becomes excessive again later in the season.
                 media:
-                  type: image
-                  src: ../../assets/images/weeds/canadianpondweed.webp
-                  alt: Canadian pond weed and other Elodea species
+                  - type: image
+                    src: ../../assets/images/weeds/canadianpondweed.webp
+                    alt: Canadian pond weed and other Elodea species
           - title: Floating Pennywort
             blocks:
               - type: text
@@ -114,9 +113,9 @@ overview:
 
                   The plant can be cut away from the banks and collected using weed rakes before being moved onto nearby banks. After allowing time for invertebrates to return to the watercourse, the removed material can be taken away from the site to reduce the risk of recontamination.
                 media:
-                  type: image
-                  src: ../../assets/images/weeds/floatingpennywort.webp
-                  alt: Floating pennywort growing along a watercourse
+                  - type: image
+                    src: ../../assets/images/weeds/floatingpennywort.webp
+                    alt: Floating pennywort growing along a watercourse
           - title: Crassula - New Zealand Pygmyweed
             blocks:
               - type: text
@@ -125,18 +124,18 @@ overview:
 
                   Where appropriate, grab buckets can be used to carefully peel layers of the plant from the affected area rather than relying on simple cutting, allowing the material to be removed for processing.
                 media:
-                  type: image
-                  src: ../../assets/images/weeds/crassula.jpg
-                  alt: Crassula or New Zealand pygmyweed growing along a watercourse
+                  - type: image
+                    src: ../../assets/images/weeds/crassula.jpg
+                    alt: Crassula or New Zealand pygmyweed growing along a watercourse
           - title: Water Fern - Fairy Fern
             blocks:
               - type: text
                 content: |
                   Water fern is less common in the UK but can become problematic once established. It can be peeled from affected areas using grab buckets or cut into larger mats that can then be collected and moved onto the bank for processing.
                 media:
-                  type: image
-                  src: ../../assets/images/weeds/azolla.jpg
-                  alt: Water fern or fairy fern on a watercourse
+                  - type: image
+                    src: ../../assets/images/weeds/azolla.jpg
+                    alt: Water fern or fairy fern on a watercourse
   - type: richTextSection
     eyebrow: Not Sure What You're Dealing With?
     title: Identify the Aquatic Weed
@@ -145,9 +144,9 @@ overview:
 
       If you are still unsure, contact us and we can discuss the problem and advise on the most appropriate approach.
     media:
-      type: image
-      src: ../../assets/images/weeds/aquaticweed.jpg
-      alt: Aquatic weed identification guide
+      - type: image
+        src: ../../assets/images/weeds/aquaticweed.jpg
+        alt: Aquatic weed identification guide
     buttons:
       - title: View Weed Identification Guide
         href: /weed-identification-guide

@@ -1,5 +1,4 @@
 ---
-title: Scrape Creation at Llanfyllin
 seo:
   title: Scrape Creation Llanfyllin
   description: Flood plain habitat creation at Llanfyllin, converting low-lying land into a series of shallow ponds and scrapes to encourage wading birds and water-based wildlife.
@@ -8,7 +7,7 @@ metadata:
   title: Creating Wetland Habitat from a Flood Plain
   client: Private Client
   location: Llanfyllin, Wales
-  date: 8th October, 2025
+  date: '2025-10-08'
   services:
     - excavation-and-ditching
   sites:

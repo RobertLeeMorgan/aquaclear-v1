@@ -1,5 +1,4 @@
 ---
-title: Contact
 seo:
   title: Contact Aquaclear Water Management
   description: Get in touch with Aquaclear Water Management to discuss aquatic weed control, waterway management, reed beds, silt removal and other water management requirements across the UK.

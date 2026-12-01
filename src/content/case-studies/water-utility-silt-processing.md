@@ -1,5 +1,4 @@
 ---
-title: Water Utility Silt Processing
 seo:
   title: Water Utility Silt Processing
   description: Silt pumping and processing works for a water utility site, transforming dredged material into manageable silt cake for removal from site.
@@ -8,7 +7,7 @@ metadata:
   title: Turning Pumped Silt into Manageable Material
   client: Water Utility Company
   location: UK
-  date: 12th September, 2025
+  date: '2025-09-12'
   services:
     - silt-pumping
   sites:

@@ -84,6 +84,14 @@ const siteEnumSchema = z.enum([
   "public-private-lakes-ponds",
 ]);
 
+const dateSchema = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "Use YYYY-MM-DD format")
+  .refine((value) => {
+    const date = new Date(`${value}T00:00:00.000Z`);
+    return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+  }, "Enter a valid calendar date");
+
 const imageItemSchema = (image: () => any) =>
   z.object({
     src: image(),
@@ -92,15 +100,15 @@ const imageItemSchema = (image: () => any) =>
 
 const buttonSchema = (image: () => any) =>
   z.object({
-    title: z.string(),
-    href: z.string().optional(),
+    title: z.string().min(1),
+    href: z.string().min(1),
   });
 
 const richTextSchema = (image: () => any) =>
   z.object({
     title: z.string(),
     content: z.string(),
-    media: mediaSchema(image).optional(),
+    media: optionalMediaSchema(image),
     buttons: z.array(buttonSchema(image)).optional(),
   });
 
@@ -167,7 +175,7 @@ const accordionBlockSchema = (image: () => any) =>
       type: z.literal("text"),
       heading: z.string().optional(),
       content: z.string(),
-      media: mediaSchema(image).optional(),
+      media: optionalMediaSchema(image),
     }),
     z.object({
       type: z.literal("media"),
@@ -195,7 +203,7 @@ const stickyCardSchema = (image: () => any) =>
 
 const keyFeatureSchema = (image: () => any) =>
   z.object({
-    icon: z.string(),
+    icon: iconEnumSchema,
     title: z.string(),
     description: z.string().optional(),
   });
@@ -207,7 +215,9 @@ const splitContentItemSchema = (image: () => any) =>
   });
 
 const mediaSchema = (image: () => any) =>
-  z.discriminatedUnion("type", [
+  z.preprocess(
+    (value) => Array.isArray(value) ? value[0] : value,
+    z.discriminatedUnion("type", [
     z.object({
       type: z.literal("image"),
       src: image(),
@@ -224,16 +234,31 @@ const mediaSchema = (image: () => any) =>
       beforeAlt: z.string().optional(),
       afterAlt: z.string().optional(),
     }),
-  ]);
+    ]),
+  );
+
+const optionalMediaSchema = (image: () => any) =>
+  z.preprocess(
+    (value) => Array.isArray(value) && value.length === 0 ? undefined : value,
+    mediaSchema(image).optional(),
+  );
 
 const readMoreSchema = (image: () => any) =>
   z.object({
-    title: z.string().optional(),
-    href: z.string().optional(),
+    title: z.string().min(1),
+    href: z.string().min(1),
   });
 
 const videoSchema = (image: () => any) =>
-  z.discriminatedUnion("provider", [
+  z.preprocess(
+    (value) => {
+      const video = Array.isArray(value) ? value[0] : value;
+      if (video && typeof video === "object" && "type" in video && !("provider" in video)) {
+        return { ...video, provider: video.type };
+      }
+      return video;
+    },
+    z.discriminatedUnion("provider", [
     z.object({
       provider: z.literal("youtube"),
       id: z.string(),
@@ -249,7 +274,8 @@ const videoSchema = (image: () => any) =>
       src: z.string(),
       title: z.string().optional(),
     }),
-  ]);
+    ]),
+  );
 
 const bannerItemSchema = (image: () => any) =>
   z.discriminatedUnion("type", [
@@ -287,7 +313,7 @@ const home = defineCollection({
         eyebrow: z.string().optional(),
         title: z.string(),
         content: z.string(),
-        media: mediaSchema(image).optional(),
+        media: optionalMediaSchema(image),
         buttons: z.array(buttonSchema(image)).optional(),
         readMore: readMoreSchema(image).optional(),
       }),
@@ -296,7 +322,6 @@ const home = defineCollection({
         title: z.string(),
         description: z.string().optional(),
         media: mediaSchema(image),
-        alt: z.string().optional(),
         items: z.array(iconSchema(image)),
         buttons: z.array(buttonSchema(image)).optional(),
         readMore: readMoreSchema(image).optional(),
@@ -331,7 +356,7 @@ const about = defineCollection({
         eyebrow: z.string().optional(),
         title: z.string(),
         content: z.string(),
-        media: mediaSchema(image).optional(),
+        media: optionalMediaSchema(image),
         buttons: z.array(buttonSchema(image)).optional(),
         readMore: readMoreSchema(image).optional(),
       }),
@@ -343,7 +368,6 @@ const about = defineCollection({
         title: z.string(),
         description: z.string().optional(),
         media: mediaSchema(image),
-        alt: z.string().optional(),
         items: z.array(iconSchema(image)),
         buttons: z.array(buttonSchema(image)).optional(),
         readMore: readMoreSchema(image).optional(),
@@ -352,7 +376,7 @@ const about = defineCollection({
         eyebrow: z.string().optional(),
         title: z.string(),
         content: z.string(),
-        media: mediaSchema(image).optional(),
+        media: optionalMediaSchema(image),
         buttons: z.array(buttonSchema(image)).optional(),
         readMore: readMoreSchema(image).optional(),
       }),
@@ -396,7 +420,7 @@ const services = defineCollection({
             eyebrow: z.string().optional(),
             title: z.string(),
             content: z.string(),
-            media: mediaSchema(image).optional(),
+            media: optionalMediaSchema(image),
             buttons: z.array(buttonSchema(image)).optional(),
             readMore: readMoreSchema(image).optional(),
             dark: z.boolean().optional(),
@@ -418,7 +442,6 @@ const services = defineCollection({
             title: z.string(),
             description: z.string().optional(),
             media: mediaSchema(image),
-            alt: z.string().optional(),
             items: z.array(iconSchema(image)),
             buttons: z.array(buttonSchema(image)).optional(),
             readMore: readMoreSchema(image).optional(),
@@ -441,7 +464,7 @@ const services = defineCollection({
             secondary: z.boolean().optional(),
           }),
         ]),
-      ),
+      ).min(1),
       callToAction: z.object({
         eyebrow: z.string().optional(),
         title: z.string(),
@@ -548,7 +571,7 @@ const truxor = defineCollection({
         eyebrow: z.string().optional(),
         title: z.string(),
         content: z.string(),
-        media: mediaSchema(image).optional(),
+        media: optionalMediaSchema(image),
         buttons: z.array(buttonSchema(image)).optional(),
         readMore: readMoreSchema(image).optional(),
       }),
@@ -557,7 +580,6 @@ const truxor = defineCollection({
         title: z.string(),
         description: z.string().optional(),
         media: mediaSchema(image),
-        alt: z.string().optional(),
         items: z.array(iconSchema(image)),
         buttons: z.array(buttonSchema(image)).optional(),
         readMore: readMoreSchema(image).optional(),
@@ -566,7 +588,7 @@ const truxor = defineCollection({
         eyebrow: z.string().optional(),
         title: z.string(),
         content: z.string(),
-        media: mediaSchema(image).optional(),
+        media: optionalMediaSchema(image),
         buttons: z.array(buttonSchema(image)).optional(),
         readMore: readMoreSchema(image).optional(),
       }),
@@ -593,8 +615,8 @@ const caseStudies = defineCollection({
         title: z.string(),
         client: z.string(),
         location: z.string(),
-        date: z.string(),
-        services: z.array(serviceEnumSchema),
+        date: dateSchema,
+        services: z.array(serviceEnumSchema).min(1),
         sites: z.array(siteEnumSchema),
         summary: z.string(),
         featured: z.boolean().optional().default(false),
@@ -608,7 +630,7 @@ const caseStudies = defineCollection({
             buttons: z.array(buttonSchema(image)).optional(),
             gallery: z.boolean().default(false),
           }),
-        ),
+        ).min(1),
         readMore: readMoreSchema(image).optional(),
       }),
     }),
@@ -647,8 +669,6 @@ const clients = defineCollection({
       hero: z.object({
         title: z.string(),
         description: z.string().optional(),
-        image: image(),
-        alt: z.string().optional(),
         buttons: z.array(buttonSchema(image)).optional(),
       }),
       trustedBy: z.object({
@@ -656,7 +676,6 @@ const clients = defineCollection({
         title: z.string(),
         description: z.string().optional(),
         media: mediaSchema(image),
-        alt: z.string().optional(),
         items: z.array(iconSchema(image)),
         buttons: z.array(buttonSchema(image)).optional(),
         readMore: readMoreSchema(image).optional(),
@@ -722,7 +741,7 @@ const gallery = defineCollection({
           metadata: z.object({
             client: z.string(),
             location: z.string(),
-            date: z.string(),
+            date: dateSchema,
             services: z.array(serviceEnumSchema),
             sites: z.array(siteEnumSchema),
           }),

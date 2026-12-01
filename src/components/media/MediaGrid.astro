@@ -6,6 +6,7 @@ import Link from "../actions/Link.astro";
 import type {
   ResponsiveProfileEnum
 } from "../../lib/types";
+import { formatContentDate } from "../../utils/contentDate";
 
 interface Props {
   items: any;
@@ -55,7 +56,7 @@ const serviceGroups: Record<string, {
   },
   "trash-and-debris-removal": {
     label: "Trash & Debris",
-    filter: "debris",
+    filter: "excavation",
   },
   "tree-work": {
     label: "Tree Work",
@@ -104,7 +105,7 @@ function getServiceGroups(services: string[]) {
           {getServiceGroups(item.metadata.services).map((group, index) => (
             <>
               {index > 0 && " · "}
-              <a href={`/case-studies?filter=${group.filter}`}>
+              <a href={`/case-studies?service=${group.filter}`}>
                 {group.label}
               </a>
             </>
@@ -112,7 +113,7 @@ function getServiceGroups(services: string[]) {
         </div>
 
         <p class="caption mt-2">
-          {item.metadata.location} · {item.metadata.date}
+          {item.metadata.location} · {formatContentDate(item.metadata.date)}
         </p>
 
      {item.href && (

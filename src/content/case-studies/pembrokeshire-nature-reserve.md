@@ -1,5 +1,4 @@
 ---
-title: Pembrokeshire Nature Reserve Desilting
 seo:
   title: Pembrokeshire Nature Reserve Desilting
   description: Silt and reed removal from a pond at a Pembrokeshire nature reserve, using dewatering bags and a grab bucket to restore water depth and reopen a natural brook.
@@ -8,7 +7,7 @@ metadata:
   title: Restoring a Silted Pond and Natural Brook
   client: Nature Reserve
   location: Pembrokeshire, Wales
-  date: 22nd August, 2025
+  date: '2025-08-22'
   services:
     - silt-pumping
   sites:
@@ -24,11 +23,11 @@ overview:
 
         The works were carried out progressively over several days, gradually removing many tonnes of silt and restoring valuable open water within the reserve.
       media:
-          - type: beforeAfter
-            before: ../../assets/images/projects/pembs1.webp
-            after: ../../assets/images/projects/pembs2.webp
-            beforeAlt: Before desilting pond to increase water depth
-            afterAlt: After desilting pond and water depth increased
+        - type: beforeAfter
+          before: ../../assets/images/projects/pembs1.webp
+          after: ../../assets/images/projects/pembs2.webp
+          beforeAlt: Before desilting pond to increase water depth
+          afterAlt: After desilting pond and water depth increased
     - title: Dewatering Many Tonnes of Silt
       content: |
         The dewatering bags were filled using the silt pump and then left to drain before further material was added.

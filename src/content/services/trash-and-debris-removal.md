@@ -1,5 +1,4 @@
 ---
-title: Trash and Debris Removal
 seo:
   title: Trash and Debris Removal
   description: Specialist removal of floating, submerged, and waterborne debris from canals, lakes, drainage systems, and other watercourses.
@@ -17,7 +16,7 @@ overview:
 
       Aquaclear can remove debris from the surface and bottom of watercourses, helping to keep canals, lakes, drainage systems, and other waterways clear, safe, and accessible.
     media:
-        type: beforeAfter
+      - type: beforeAfter
         before: ../../assets/images/before/swanseatrash.jpg
         after: ../../assets/images/after/swanseatrash.jpg
         beforeAlt: Algae and accumulated debris across Swansea Canal
@@ -29,11 +28,11 @@ overview:
     content: |
       Fallen trees and large timber can completely obstruct a waterway. Our chainsaw-trained operators can work from the Truxor to cut, retrieve, and remove timber and other hard-to-reach debris, clearing obstructions safely and efficiently.
     media:
-      type: image
-      src: ../../assets/images/services/treework.jpg
-      alt: Debris clearance on a waterway
+      - type: image
+        src: ../../assets/images/services/treework.jpg
+        alt: Debris clearance on a waterway
     secondary: true
-    imagePosition: "left"
+    imagePosition: left
   - type: cards
     eyebrow: How we operate
     title: Specialist Clearance

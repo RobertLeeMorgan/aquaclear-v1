@@ -7,7 +7,7 @@ export interface ImageItemType {
 
 export interface ButtonType {
   title: string;
-  href?: string;
+  href: string;
 }
 
 export interface RichTextType {
@@ -103,7 +103,7 @@ export interface StickyCardType {
 }
 
 export interface KeyFeatureType {
-  icon: string;
+  icon: IconEnum;
   title: string;
   description?: string;
 }
@@ -135,8 +135,8 @@ export interface MediaBeforeAfterType {
 }
 
 export interface ReadMoreType {
-  title?: string;
-  href?: string;
+  title: string;
+  href: string;
 }
 
 export type VideoUnion =
@@ -272,6 +272,10 @@ export interface RichTextSection {
   content: string;
   media?: MediaUnion;
   buttons?: ButtonType[];
+  dark?: boolean;
+  secondary?: boolean;
+  decoration?: boolean;
+  imagePosition?: "left" | "right";
   readMore?: ReadMoreType;
 }
 
@@ -310,7 +314,6 @@ export interface IconListSection {
   title: string;
   description?: string;
   media: MediaUnion;
-  alt?: string;
   items: IconType[];
   buttons?: ButtonType[];
   readMore?: ReadMoreType;

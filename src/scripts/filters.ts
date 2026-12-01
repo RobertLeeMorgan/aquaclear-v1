@@ -31,6 +31,7 @@ const serviceGroups: Record<
   excavation: [
     "excavation-and-ditching",
     "tree-work",
+    "trash-and-debris-removal",
   ],
 };
 

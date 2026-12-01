@@ -1,5 +1,4 @@
 ---
-title: Bulrush Removal
 seo:
   title: Bulrush Removal
   description: Specialist bulrush and bur-reed cutting and removal using Truxor amphibious equipment across the UK.
@@ -20,11 +19,11 @@ overview:
     title: Problems Caused by Excessive Growth
     description: Bulrush and bur-reed can gradually spread from the margins into open water, restricting flow, reducing capacity, and limiting access.
     media:
-      type: beforeAfter
-      before: ../../assets/images/before/bulrush1.jpg
-      after: ../../assets/images/after/bulrush1.jpg
-      beforeAlt: Waterway overgrown with bulrush and bur-reed
-      afterAlt: Waterway after targeted bulrush and bur-reed clearance
+      - type: beforeAfter
+        before: ../../assets/images/before/bulrush1.jpg
+        after: ../../assets/images/after/bulrush1.jpg
+        beforeAlt: Waterway overgrown with bulrush and bur-reed
+        afterAlt: Waterway after targeted bulrush and bur-reed clearance
     items:
       - icon: leaf
         title: Block inlets and outlets
@@ -50,22 +49,22 @@ overview:
 
           This targeted approach can help maintain water movement while retaining areas of vegetation that provide valuable habitat for aquatic and waterside wildlife. Cutting is therefore useful where the aim is to manage excessive growth while maintaining an appropriate balance between open water and habitat.
         media:
-          type: beforeAfter
-          before: ../../assets/images/before/bulrush2.jpg
-          after: ../../assets/images/after/bulrush2.jpg
-          beforeAlt: Waterway overgrown with bulrush and bur-reed
-          afterAlt: Waterway after targeted bulrush and bur-reed clearance
+          - type: beforeAfter
+            before: ../../assets/images/before/bulrush2.jpg
+            after: ../../assets/images/after/bulrush2.jpg
+            beforeAlt: Waterway overgrown with bulrush and bur-reed
+            afterAlt: Waterway after targeted bulrush and bur-reed clearance
       - title: Root & Rhizome Removal
         content: |
           Bulrush and bur-reed develop extensive root systems and rhizomes beneath the water surface. Where repeated cutting is no longer sufficient, removing this underlying growth can provide a more lasting approach to controlling severe encroachment.
 
           Grip rakes and grab buckets can reach below the water surface and remove root and rhizome material from the watercourse. This approach is particularly useful where excessive marginal growth is reducing the available waterway or blocking inlets and outlets.
         media:
-          type: beforeAfter
-          before: ../../assets/images/before/bulrush3.jpg
-          after: ../../assets/images/after/bulrush3.jpg
-          beforeAlt: Waterway overgrown with bulrush and bur-reed
-          afterAlt: Waterway after targeted bulrush and bur-reed clearance
+          - type: beforeAfter
+            before: ../../assets/images/before/bulrush3.jpg
+            after: ../../assets/images/after/bulrush3.jpg
+            beforeAlt: Waterway overgrown with bulrush and bur-reed
+            afterAlt: Waterway after targeted bulrush and bur-reed clearance
   - type: cards
     eyebrow: Related Services
     title: Other Aquatic Weed Control

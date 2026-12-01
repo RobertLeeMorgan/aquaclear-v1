@@ -1,5 +1,4 @@
 ---
-title: Habitat Creation at Pembroke Mill Pond
 seo:
   title: Habitat Creation and Ditching Pembroke
   description: Habitat creation and ditching works at Pembroke Mill Pond, including reed cutting, tree clearance and bund construction to restore water levels across a drying reed bed.
@@ -8,7 +7,7 @@ metadata:
   title: Restoring Water to a Drying Reed Bed
   client: Private Client
   location: Pembroke, Wales
-  date: 20th September, 2025
+  date: '2025-09-20'
   services:
     - excavation-and-ditching
     - reed-bed-management

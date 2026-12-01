@@ -1,5 +1,6 @@
 ---
 import { ArrowRight, ChevronDown, ChevronUp } from "lucide-astro";
+import { renderMarkdown } from "../../../lib/markdown";
 
 const {
   eyebrow,
@@ -9,6 +10,8 @@ const {
   lineClamp,
   expand = false,
 } = Astro.props;
+
+const descriptionHtml = description ? await renderMarkdown(description) : "";
 ---
 
 <p
@@ -31,11 +34,11 @@ const {
     <div class="expandable-description mt-md sm:mt-lg flex-1">
       <div
         class:list={[
-          "description prose prose-neutral max-w-none whitespace-pre-line body",
+          "description prose prose-neutral max-w-none body",
           lineClamp,
         ]}
       >
-        <Fragment set:html={description} />
+        <Fragment set:html={descriptionHtml} />
       </div>
 
       <button
@@ -50,11 +53,11 @@ const {
   ) : (
     <div
       class:list={[
-        "prose prose-neutral max-w-none whitespace-pre-line body flex-1 mt-md sm:mt-lg",
+        "prose prose-neutral max-w-none body flex-1 mt-md sm:mt-lg",
         lineClamp,
       ]}
     >
-      <Fragment set:html={description} />
+        <Fragment set:html={descriptionHtml} />
     </div>
   )
 )}

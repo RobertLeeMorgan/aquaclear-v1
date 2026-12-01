@@ -1,5 +1,4 @@
 ---
-title: Multiple Winter Works
 seo:
   title: Multiple Silt Pumping Winter Works
   description: Silt pumping works carried out over winter using temporary semi-permeable membranes where site conditions prevented the use of conventional de-silting bags.
@@ -8,7 +7,7 @@ metadata:
   title: Managing Silt Through the Winter Months
   client: Various Clients
   location: UK
-  date: 18th March, 2025
+  date: '2025-03-18'
   services:
     - silt-pumping
   sites:

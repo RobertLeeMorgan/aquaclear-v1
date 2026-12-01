@@ -1,5 +1,4 @@
 ---
-title: Reed Bed Management at a Nature Reserve
 seo:
   title: Reed Bed Management Nature Reserve
   description: Large-scale reed bed management at a nature reserve, clearing dense reed growth to reconnect waterways, restore open water and improve site visibility.
@@ -8,7 +7,7 @@ metadata:
   title: Reconnecting Waterways Through Reed Management
   client: Nature Reserve
   location: UK
-  date: 28th October, 2025
+  date: '2025-10-28'
   services:
     - reed-bed-management
   sites:

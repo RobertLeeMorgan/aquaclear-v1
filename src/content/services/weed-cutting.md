@@ -1,5 +1,4 @@
 ---
-title: Aquatic Weed Cutting
 seo:
   title: Aquatic Weed Cutting
   description: Specialist aquatic weed cutting, removal, and control using Truxor amphibious equipment across the UK.
@@ -20,11 +19,11 @@ overview:
     title: Managing Excessive Plant Growth
     description: Unchecked aquatic and marginal plant growth can create practical and environmental problems. Targeted cutting and removal helps maintain open water while supporting a balanced aquatic environment.
     media:
-      type: beforeAfter
-      before: ../../assets/images/before/canal2.jpg
-      after: ../../assets/images/after/canal2.jpg
-      beforeAlt: Before cutting aquatic vegetation
-      afterAlt: After cutting aquatic vegetation
+      - type: beforeAfter
+        before: ../../assets/images/before/canal2.jpg
+        after: ../../assets/images/after/canal2.jpg
+        beforeAlt: Before cutting aquatic vegetation
+        afterAlt: After cutting aquatic vegetation
     items:
       - icon: leaf
         title: Maintain open water and water flow
@@ -47,33 +46,33 @@ overview:
 
           Different cutting equipment can be used according to the type and density of vegetation, allowing work to be adapted to the conditions of the watercourse.
         media:
-          type: beforeAfter
-          before: ../../assets/images/before/canal.jpg
-          after: ../../assets/images/after/canal.jpg
-          beforeAlt: Before cutting aquatic vegetation
-          afterAlt: After cutting aquatic vegetation
+          - type: beforeAfter
+            before: ../../assets/images/before/canal.jpg
+            after: ../../assets/images/after/canal.jpg
+            beforeAlt: Before cutting aquatic vegetation
+            afterAlt: After cutting aquatic vegetation
       - title: Collection & Removal
         content: |
           Cut vegetation can be collected and removed from the water using specialist attachments including grip rakes and grab buckets. Removing the cut material prevents it from returning to the watercourse and contributing to further growth.
 
           Collected vegetation can be transported to a suitable location on or near the site for processing or disposal.
         media:
-          type: beforeAfter
-          before: ../../assets/images/before/example2.jpg
-          after: ../../assets/images/after/example2.jpg
-          beforeAlt: Before removing aquatic vegetation
-          afterAlt: After removing aquatic vegetation
+          - type: beforeAfter
+            before: ../../assets/images/before/example2.jpg
+            after: ../../assets/images/after/example2.jpg
+            beforeAlt: Before removing aquatic vegetation
+            afterAlt: After removing aquatic vegetation
       - title: Root & Rhizome Removal
         content: |
           Some species, including water lilies and reeds, can regenerate from extensive root and rhizome systems. Where repeated cutting is unlikely to provide sufficient control, these can be physically removed using specialist equipment.
 
           Grip rakes and grab buckets can be used to lift root and rhizome material from the watercourse, providing a longer-term approach to controlling persistent growth.
         media:
-          type: beforeAfter
-          before: ../../assets/images/before/cutting1.jpg
-          after: ../../assets/images/after/cutting1.jpg
-          beforeAlt: Before removing water lily roots and rhizomes
-          afterAlt: After removing water lily roots and rhizomes
+          - type: beforeAfter
+            before: ../../assets/images/before/cutting1.jpg
+            after: ../../assets/images/after/cutting1.jpg
+            beforeAlt: Before removing water lily roots and rhizomes
+            afterAlt: After removing water lily roots and rhizomes
   - type: cards
     eyebrow: Specialist Weed Control
     title: Common Aquatic Weed Problems
@@ -103,9 +102,9 @@ overview:
 
       Once you know what you are dealing with, you can explore the most appropriate approach to control and removal, or contact us to discuss your site.
     media:
-      type: image
-      src: ../../assets/images/weeds/aquaticweed.jpg
-      alt: Aquatic weed identification guide
+      - type: image
+        src: ../../assets/images/weeds/aquaticweed.jpg
+        alt: Aquatic weed identification guide
     readMore:
       title: View Weed Identification Guide
       href: /weed-identification-guide

@@ -1,5 +1,4 @@
 ---
-title: North England Nature Reserve
 seo:
   title: North England Nature Reserve Depth Restoration
   description: Silt removal from a small watercourse at a nature reserve in northern England, using a Truxor silt pump and permeable membrane to increase water depth and maintain an open waterway.
@@ -8,7 +7,7 @@ metadata:
   title: Restoring Depth to a Small Watercourse
   client: Nature Reserve
   location: North England
-  date: 15th July, 2025
+  date: '2025-07-15'
   services:
     - silt-pumping
   sites:

@@ -29,6 +29,7 @@
     "js-yaml": "^5.2.1",
     "lucide-astro": "^0.556.0",
     "resend": "^6.17.2",
+    "satteri": "^0.10.5",
     "tailwindcss": "^4.3.0"
   },
   "devDependencies": {

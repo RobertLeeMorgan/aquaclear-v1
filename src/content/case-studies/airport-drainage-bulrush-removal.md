@@ -1,22 +1,18 @@
 ---
-title: Bulrush Removal from Airport Drainage
-
 seo:
   title: Bulrush Removal from Airport Drainage
   description: Bulrush removal from airport drainage infrastructure to maintain clear water flow, drainage capacity and effective water management.
   image: ../../assets/images/after/airport.jpg
-
 metadata:
   title: Bulrush Removal from Airport Drainage
   client: Airport
   location: UK
-  date: 18th June, 2024
+  date: '2024-06-18'
   services:
     - bulrush-removal
   sites:
     - suds-reservoirs
   summary: Bulrush removal from airport drainage infrastructure to maintain clear channels and effective water flow.
-
 overview:
   items:
     - title: Airport Drainage Clearance

@@ -1,5 +1,4 @@
 ---
-title: Private Pond Desilting in Preston
 seo:
   title: Private Pond Desilting in Preston
   description: Desilting a private pond using a silt pump and geotextile barrier, with the recovered silt contained and left to green over on site.
@@ -8,7 +7,7 @@ metadata:
   title: Desilting a Private Pond
   client: Private Client
   location: Preston
-  date: 5th September, 2025
+  date: '2025-09-05'
   services:
     - silt-pumping
   sites:

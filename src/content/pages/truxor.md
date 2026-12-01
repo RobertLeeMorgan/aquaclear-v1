@@ -1,5 +1,4 @@
 ---
-title: Truxor
 seo:
   title: Truxor
   description: Aquaclear Water Management uses Truxor amphibious machines for specialist aquatic and wetland management across the UK.
@@ -19,17 +18,17 @@ truxorExpertise:
   title: Specialist machinery for challenging watercourses
   content: The Truxor Amphibious Harvester is central to Aquaclear Water Management's approach to aquatic and wetland maintenance. Its ability to travel across land and enter the watercourse under its own power allows us to work in locations where conventional machinery cannot reach. Low ground pressure, compact dimensions and a wide range of interchangeable attachments make the Truxor suitable for canals, lakes, wetlands, nature reserves, marinas and other sensitive environments.
   media:
-    type: image
-    src: ../../assets/images/truxor/overview.jpeg
-    alt: Truxor amphibious machine operating in a wetland
+    - type: image
+      src: ../../assets/images/truxor/overview.jpeg
+      alt: Truxor amphibious machine operating in a wetland
 capabilities:
   eyebrow: What the Truxor can do
   title: One machine, many applications
   description: A single Truxor platform can be equipped with specialised attachments for cutting, collecting, dredging, excavation and environmental clean-up, allowing Aquaclear to tackle a wide range of aquatic management work with minimal disturbance to the surrounding environment.
   media:
-    type: image
-    src: ../../assets/images/truxor/cutting.jpg
-    alt: Truxor with specialist aquatic management attachment
+    - type: image
+      src: ../../assets/images/truxor/cutting.jpg
+      alt: Truxor with specialist aquatic management attachment
   items:
     - icon: ship
       title: Amphibious Mobility
@@ -54,9 +53,9 @@ aquaclearAndTruxor:
     title: Contact Truxor UK
     href: https://truxoruk.co.uk/contact
   media:
-    type: image
-    src: ../../assets/images/truxor/action.jpg
-    alt: Aquaclear using a Truxor amphibious machine
+    - type: image
+      src: ../../assets/images/truxor/action.jpg
+      alt: Aquaclear using a Truxor amphibious machine
 callToAction:
   eyebrow: Need Specialist Equipment?
   title: Talk to Aquaclear about your waterway

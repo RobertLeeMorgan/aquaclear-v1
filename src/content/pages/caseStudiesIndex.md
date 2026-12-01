@@ -1,5 +1,4 @@
 ---
-title: Case Studies Index
 seo:
   title: Case Studies Index
   description: Explore Aquaclear Water Management's work across waterways, wetlands, lakes and other aquatic environments throughout the UK.

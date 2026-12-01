@@ -1,5 +1,4 @@
 ---
-title: Excavation and Ditching
 seo:
   title: Excavation and Ditching
   description: Specialist excavation and ditching using Truxor amphibious equipment to improve water flow, strengthen banks, create ponds, and restore wetland habitats.
@@ -14,11 +13,11 @@ overview:
     title: What We Can Achieve
     description: Excavation and ditching can improve water flow and drainage, remove unwanted material, strengthen watercourse banks, and help restore or create wetland habitats. Our services can be used to create or enlarge ponds, connect existing watercourses, and direct water to areas of a site where improved drainage or water supply is required.
     media:
-      type: beforeAfter
-      before: ../../assets/images/before/excavation1.jpg
-      after: ../../assets/images/after/excavation1.jpg
-      beforeAlt: Watercourse before excavation and habitat restoration
-      afterAlt: Watercourse after excavation and habitat restoration
+      - type: beforeAfter
+        before: ../../assets/images/before/excavation1.jpg
+        after: ../../assets/images/after/excavation1.jpg
+        beforeAlt: Watercourse before excavation and habitat restoration
+        afterAlt: Watercourse after excavation and habitat restoration
     items:
       - icon: waves
         title: Create or Enlarge Ponds
@@ -43,33 +42,33 @@ overview:
 
           Our excavation and ditching services can support the creation and maintenance of SuDS features such as ponds, swales, drainage channels, and wetland areas.
         media:
-          type: beforeAfter
-          before: ../../assets/images/before/millpond3.webp
-          after: ../../assets/images/after/millpond3.webp
-          beforeAlt: Watercourse before excavation and habitat restoration
-          afterAlt: Watercourse after excavation and habitat restoration
+          - type: beforeAfter
+            before: ../../assets/images/before/millpond3.webp
+            after: ../../assets/images/after/millpond3.webp
+            beforeAlt: Watercourse before excavation and habitat restoration
+            afterAlt: Watercourse after excavation and habitat restoration
       - title: Habitat Creation & Restoration
         content: |
           Excavation and ditching can improve water management while creating and restoring valuable wetland habitat.
 
           Carefully planned works can reconnect isolated areas, restore natural water levels, and create habitats for fish, amphibians, birds, and other wildlife.
         media:
-          type: beforeAfter
-          before: ../../assets/images/before/excavation2.jpg
-          after: ../../assets/images/after/excavation2.jpg
-          beforeAlt: Watercourse before habitat restoration
-          afterAlt: Watercourse after habitat restoration
+          - type: beforeAfter
+            before: ../../assets/images/before/excavation2.jpg
+            after: ../../assets/images/after/excavation2.jpg
+            beforeAlt: Watercourse before habitat restoration
+            afterAlt: Watercourse after habitat restoration
       - title: Watercourse Restoration
         content: |
           Carefully planned excavation can help restore the function of existing watercourses by improving flow, reconnecting sections, and removing material that has restricted the channel.
 
           Works can be tailored to the condition and requirements of each site, helping restore effective water movement while minimising disturbance to the surrounding area.
         media:
-          type: beforeAfter
-          before: ../../assets/images/before/excavation5.jpg
-          after: ../../assets/images/after/excavation5.jpg
-          beforeAlt: Watercourse before habitat restoration
-          afterAlt: Watercourse after habitat restoration
+          - type: beforeAfter
+            before: ../../assets/images/before/excavation5.jpg
+            after: ../../assets/images/after/excavation5.jpg
+            beforeAlt: Watercourse before habitat restoration
+            afterAlt: Watercourse after habitat restoration
   - type: cards
     eyebrow: The Truxor
     title: Specialist Equipment

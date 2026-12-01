@@ -1,15 +1,11 @@
 ---
-title: Clients
 seo:
   title: Our Clients
   description: Aquaclear has worked with environmental organisations, local authorities, sporting venues and private clients across the UK, delivering specialist waterway management services.
   image: ../../assets/images/hero/placeholder.jpeg
 hero:
-  eyebrow: Our Clients
   title: Experience Across the UK
   description: From protected nature reserves and environmental organisations to golf courses, councils and private estates, Aquaclear has provided specialist waterway management services for more than 20 years.
-  image: ../../assets/images/hero/placeholder.jpeg
-  alt: Aquaclear Water Management
   buttons:
     - title: Contact Us
       href: /contact

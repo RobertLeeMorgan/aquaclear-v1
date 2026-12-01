@@ -1,5 +1,4 @@
 ---
-title: Blanket Weed Removal
 seo:
   title: Blanket Weed Removal
   description: Specialist blanket weed and algae removal using Truxor amphibious equipment across the UK.
@@ -20,11 +19,11 @@ overview:
     title: Problems Caused by Blanket Weed
     description: Excessive algae growth can affect the appearance and practical use of a watercourse, while severe blooms can create wider environmental concerns.
     media:
-      type: beforeAfter
-      before: ../../assets/images/before/algae3.jpg
-      after: ../../assets/images/after/algae3.jpg
-      beforeAlt: Watercourse covered with blanket weed before removal
-      afterAlt: Watercourse after blanket weed removal
+      - type: beforeAfter
+        before: ../../assets/images/before/algae3.jpg
+        after: ../../assets/images/after/algae3.jpg
+        beforeAlt: Watercourse covered with blanket weed before removal
+        afterAlt: Watercourse after blanket weed removal
     items:
       - icon: leaf
         title: Spoil the appearance of lakes and ponds
@@ -49,22 +48,22 @@ overview:
 
           By removing algae from the surface while leaving submerged aquatic plant life largely undisturbed, this approach can help restore open water while retaining plants that contribute oxygen to the watercourse.
         media:
-          type: beforeAfter
-          before: ../../assets/images/before/algae2.jpg
-          after: ../../assets/images/after/algae2.jpg
-          beforeAlt: Watercourse covered with blanket weed before removal
-          afterAlt: Watercourse after blanket weed removal
+          - type: beforeAfter
+            before: ../../assets/images/before/algae2.jpg
+            after: ../../assets/images/after/algae2.jpg
+            beforeAlt: Watercourse covered with blanket weed before removal
+            afterAlt: Watercourse after blanket weed removal
       - title: Addressing Recurring Algae Growth
         content: |
           Recurring algae problems can be associated with nutrient-rich conditions and accumulated silt within the watercourse. Where appropriate, removing silt from the bottom can help reduce the nutrients available to support future algal growth.
 
           Silt pumping and dredging can therefore form part of a longer-term approach where repeated blanket weed growth is linked to the condition of the watercourse, helping to reduce the likelihood of recurring algal blooms.
         media:
-          type: beforeAfter
-          before: ../../assets/images/before/algae1.jpg
-          after: ../../assets/images/after/algae1.jpg
-          beforeAlt: Watercourse covered with blanket weed before removal
-          afterAlt: Watercourse after blanket weed removal
+          - type: beforeAfter
+            before: ../../assets/images/before/algae1.jpg
+            after: ../../assets/images/after/algae1.jpg
+            beforeAlt: Watercourse covered with blanket weed before removal
+            afterAlt: Watercourse after blanket weed removal
       - type: richTextSection
         title: Harmful Algal Blooms
         content: |
@@ -72,11 +71,11 @@ overview:
 
           Where a watercourse is affected by a suspected harmful algal bloom, appropriate testing, monitoring, and specialist environmental advice may be required alongside any physical removal or management work.
         media:
-          type: beforeAfter
-          before: ../../assets/images/before/algae4.jpg
-          after: ../../assets/images/after/algae4.jpg
-          beforeAlt: Watercourse covered with blanket weed before removal
-          afterAlt: Watercourse after blanket weed removal
+          - type: beforeAfter
+            before: ../../assets/images/before/algae4.jpg
+            after: ../../assets/images/after/algae4.jpg
+            beforeAlt: Watercourse covered with blanket weed before removal
+            afterAlt: Watercourse after blanket weed removal
   - type: cards
     eyebrow: Related Services
     title: Other Aquatic Weed Control

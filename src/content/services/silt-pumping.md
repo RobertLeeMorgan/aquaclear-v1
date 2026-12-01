@@ -1,5 +1,4 @@
 ---
-title: Silt Pumping
 seo:
   title: Silt Pumping
   description: Our dredging and silt pumping services provide effective, environmentally conscious solutions for removing accumulated sediment and restoring watercourses.
@@ -19,9 +18,9 @@ overview:
     description: |
       Excessive silt can reduce water depth and capacity, restrict flow, affect water quality, and create problems for navigation, drainage, and aquatic habitats.
     media:
-      type: image
-      src: ../../assets/images/services/canal.jpg
-      alt: Watercourse affected by silt build-up
+      - type: image
+        src: ../../assets/images/services/canal.jpg
+        alt: Watercourse affected by silt build-up
     items:
       - icon: leaf
         title: Increased flood risk
@@ -46,27 +45,27 @@ overview:
 
           Multiple bags can be used simultaneously, allowing some to drain while others are being filled. Half-size bags measure 5m × 6m, while full-size bags measure 5m × 12m.
         media:
-          type: image
-          src: ../../assets/images/services/siltbags.jpg
-          alt: Dewatering bags used for silt removal
+          - type: image
+            src: ../../assets/images/services/siltbags.jpg
+            alt: Dewatering bags used for silt removal
       - title: Geotextile Barriers
         content: |
           Geotextile barriers, also known as permeable membranes, are useful on uneven or sloping terrain where dewatering bags cannot easily be deployed.
 
           The barriers can be installed with a sloped surface behind which silt-laden water is pumped. As the water drains through the permeable material, the silt is trapped and consolidated for later removal.
         media:
-          type: image
-          src: ../../assets/images/services/siltbarrier.jpg
-          alt: Geotextile barrier used for silt containment
+          - type: image
+            src: ../../assets/images/services/siltbarrier.jpg
+            alt: Geotextile barrier used for silt containment
       - title: Soil Bunds
         content: |
           Soil bunds can be formed using excavators near the water source to create a containment area for pumped silt and water. The trapped water gradually drains through the soil, leaving the silt to dry naturally.
 
           Once dry, the silt can be removed, reused, or left to green over, depending on the requirements of the site.
         media:
-          type: image
-          src: ../../assets/images/services/siltbunds.webp
-          alt: Soil bund used for silt containment
+          - type: image
+            src: ../../assets/images/services/siltbunds.webp
+            alt: Soil bund used for silt containment
   - type: cards
     eyebrow: Specialist Equipment
     title: Dredging & Silt Removal
